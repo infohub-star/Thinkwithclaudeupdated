@@ -1,0 +1,59 @@
+{
+  "slug": "2026-11-29-delayed-flat-possession",
+  "date": "2026-11-29",
+  "short": "Delayed flat possession",
+  "title": "Why do Indian homebuyers wait years past the promised date to get possession of their flat?",
+  "industry": "Real Estate & Housing",
+  "score": 76,
+  "summary": "Homebuyers keep paying EMIs and rent while builders miss possession dates, and most do not know how to claim the delay interest the law gives them. Here's \"PossessionPal\", a delay-claim assistant a small team could build with Claude in a weekend.",
+  "who": "Families who booked under-construction flats, often paying a home loan EMI and rent at the same time. When the builder misses the possession date, they get vague updates, struggle to calculate what they are owed, and find the complaint process at the state real estate regulator (RERA) slow and confusing.",
+  "facts": [
+    "**Where this came from:** National news and legal coverage in 2026 of possession delays and RERA enforcement ([The Print](https://theprint.in/past-forward/rera-at-10-india-real-estate-reform/2958375/), [Free Press Journal](https://www.freepressjournal.in/mumbai/real-estate-reform-under-fire-supreme-court-slams-rera-for-delays-says-law-favouring-builders-over-homebuyers), [Punekar News](https://www.punekarnews.in/maharera-resolves-nearly-7000-homebuyer-complaints-in-2025-sets-record-disposal-rate/)) and recurring homebuyer discussions on Indian property forums.",
+    "**Complaints keep coming.** Maharashtra's regulator received 5,073 homebuyer complaints in 2025 and says around 5,000 are filed every year, with about 6,000 still pending ([Punekar News](https://www.punekarnews.in/maharera-resolves-nearly-7000-homebuyer-complaints-in-2025-sets-record-disposal-rate/)).",
+    "**The Supreme Court is unhappy with the system.** In February 2026, a bench led by the Chief Justice criticised state RERAs, saying the law's intention appears to help builders, and noted cases where orders were not issued for more than 11 months ([Free Press Journal](https://www.freepressjournal.in/mumbai/real-estate-reform-under-fire-supreme-court-slams-rera-for-delays-says-law-favouring-builders-over-homebuyers), [The Print](https://theprint.in/past-forward/rera-at-10-india-real-estate-reform/2958375/)).",
+    "**Buyers have a clear legal right.** Section 18 of the RERA Act lets a buyer claim a refund with interest, or monthly delay interest until possession ([CourtKutchehry](https://courtkutchehry.com/blog/challenges-enforcing-rera-orders-homebuyers-india)).",
+    "**Winning is not the same as getting paid.** Unpaid RERA awards must be recovered through the district collector as arrears of land revenue, which adds another slow step ([CourtKutchehry](https://courtkutchehry.com/blog/challenges-enforcing-rera-orders-homebuyers-india))."
+  ],
+  "players": "Property portals such as [Housing.com](https://housing.com/news/what-should-homebuyers-do-if-a-project-is-stalled-or-delayed/) and [NoBroker](https://www.nobroker.in/blog/under-construction-project-stalls-rera-vs-ibc-remedies-guide) publish guides on delay remedies, and real estate lawyers file RERA complaints for a fee. Homebuyer associations organise collective cases for large stalled projects. We did not find a low-cost tool that reads a buyer's own agreement, calculates the delay interest owed and drafts the complaint.",
+  "pitch": "\"PossessionPal\" reads your builder-buyer agreement and payment receipts, calculates the delay interest you are owed, tracks your project's RERA record, and drafts the notice and complaint for you.",
+  "features": [
+    ["Agreement reader", "Upload the builder-buyer agreement; it extracts the promised possession date, grace period, penalty clause and RERA registration number."],
+    ["Delay interest calculator", "Uses your payment receipts and the applicable state interest rule to show what you are owed today, month by month."],
+    ["Project watch", "Tracks the project's RERA page for revised completion dates, extensions and quarterly updates, and alerts you to changes."],
+    ["Notice and complaint drafter", "Drafts a formal notice to the builder and a RERA complaint in the state's format, with facts and figures filled in."],
+    ["Group mode", "Lets buyers in the same project pool documents and file together, with a lawyer handoff for complex cases."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the web app, upload flow, interest calculator and tests."],
+    ["Claude API in the product", "Reads agreement and receipt PDFs, extracts dates and amounts as JSON, and writes plain-language explanations and drafts."],
+    ["Skills", "A \"rera-states\" skill encoding each state's complaint format, interest rule and filing steps, updated as rules change."],
+    ["Artifacts", "A shareable interactive mock of the delay report to test with buyers before building."],
+    ["Connectors / MCP", "Gmail and Google Drive connectors to collect builder emails and receipts, with the user's permission."],
+    ["Scheduled tasks", "Weekly checks of the project's RERA page and hearing date reminders."]
+  ],
+  "plan": [
+    ["Saturday morning: gather real cases", "Collect five masked builder-buyer agreements and payment schedules from delayed buyers or a property lawyer."],
+    ["Saturday midday: prototype", "Ask Claude for an artifact of the delay report and show it to three affected buyers."],
+    ["Saturday afternoon: extraction", "Use Claude Code to build PDF upload and Claude API extraction of dates, clauses and payments."],
+    ["Saturday evening: calculator", "Write the delay interest logic for one state first, such as Maharashtra, and test it against a lawyer's numbers."],
+    ["Sunday morning: drafts", "Add the notice and complaint drafter using the rera-states skill."],
+    ["Sunday midday: project watch", "Add a scheduled job that checks the project's RERA page and flags changes."],
+    ["Sunday afternoon: group mode", "Let one buyer invite others from the same project to a shared case."],
+    ["Sunday evening: launch", "Share with one stalled-project buyer group and collect feedback."]
+  ],
+  "prompt": "Build a Next.js + TypeScript + Postgres web app called \"PossessionPal\" for Indian homebuyers whose flat possession is delayed.\n\nFlow: user uploads the builder-buyer agreement and payment receipts (PDF or photos) -> Claude API extracts promised possession date, grace period, penalty clause, RERA registration number and each payment with date as JSON -> a calculator computes delay interest owed to date under a configurable per-state rule (start with Maharashtra) -> Claude explains the result in plain English (Hindi on request) -> generate a draft legal notice to the builder and a draft RERA complaint.\n\nAlso build: a project watch job that stores the RERA registration number and checks for changes weekly; a shared case mode where buyers in one project can join with an invite link.\n\nRequirements: store documents encrypted, let users delete everything, show the rule and source used for every calculation, label all output as guidance not legal advice, and write tests for the interest calculator with three worked examples. Start by proposing the data model and folder structure, then build step by step.",
+  "pricing": ["Not validated.", "Free delay calculation for one flat.", "Rs 499 for the full report with notice and complaint drafts.", "Rs 199 per buyer per month for group cases with project watch.", "Later: a referral fee from partner property lawyers."],
+  "risk": "Buyers may already know they are owed interest and the real block may be fear of upsetting the builder before possession, so they might not act even with drafts ready.",
+  "test": "Before building, post in two delayed-project buyer groups offering a free hand-made delay calculation using Claude. Count how many share documents and how many then send the notice. A reasonable bar: at least five of twenty send it.",
+  "caution": "Position the tool as guidance, not legal advice; partner with a licensed advocate for filings; respect each state's RERA rules and deadlines; and protect personal and financial documents.",
+  "take": "Most delayed buyers are not short of rights; they are short of a clear number and a ready letter. A tool that gives them both turns months of worry into one decision.",
+  "sources": [
+    ["Razorpay Fix My Itch (checked; the page was unreadable this run)", "https://razorpay.com/m/fix-my-itch/"],
+    ["Punekar News: MahaRERA resolves nearly 7,000 homebuyer complaints in 2025", "https://www.punekarnews.in/maharera-resolves-nearly-7000-homebuyer-complaints-in-2025-sets-record-disposal-rate/"],
+    ["The Print: RERA at 10", "https://theprint.in/past-forward/rera-at-10-india-real-estate-reform/2958375/"],
+    ["Free Press Journal: Supreme Court slams RERA for delays", "https://www.freepressjournal.in/mumbai/real-estate-reform-under-fire-supreme-court-slams-rera-for-delays-says-law-favouring-builders-over-homebuyers"],
+    ["CourtKutchehry: Challenges enforcing RERA orders", "https://courtkutchehry.com/blog/challenges-enforcing-rera-orders-homebuyers-india"],
+    ["Housing.com: What should homebuyers do if a project is stalled", "https://housing.com/news/what-should-homebuyers-do-if-a-project-is-stalled-or-delayed/"],
+    ["NoBroker: RERA vs IBC remedies", "https://www.nobroker.in/blog/under-construction-project-stalls-rera-vs-ibc-remedies-guide"]
+  ]
+}
