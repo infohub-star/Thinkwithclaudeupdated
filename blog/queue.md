@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: AI Can Now Sit in Your Meetings. Should You Let It?
-  Notes: Viral angle. AI assistants can now join video calls (e.g. Claude joining Google Meet, Nov 2026). Pros, risks, consent, and a simple rule for when to allow it. Verify current features.
 - Topic: 1 in 9 AI Search Answers Isn't Backed by Its Own Source
   Notes: Viral angle. Based on the study finding 11% of factual claims in Google AI Overviews lacked support from cited sources (reported by MarketingProfs, Nov 2026). Verify and cite it. Show how to check AI answers.
 - Topic: Your AI Chats Aren't as Private as You Think
@@ -38,6 +36,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-11-29: AI Meeting Assistants: Should You Let AI Join Your Calls? - https://www.thinkwithclaude.com/blog/ai-meeting-assistant-should-you-allow/
 - 2026-11-20: How to Keep AI Content On-Brand: A Practical Guide - https://www.thinkwithclaude.com/blog/keep-ai-content-on-brand/
 - 2026-11-16: How to Summarize YouTube Videos with AI (and Check It) - https://www.thinkwithclaude.com/blog/summarize-youtube-videos-with-ai/
 - 2026-11-13: How to Choose a Corporate AI Trainer in India - https://www.thinkwithclaude.com/blog/choose-corporate-ai-trainer-india/
