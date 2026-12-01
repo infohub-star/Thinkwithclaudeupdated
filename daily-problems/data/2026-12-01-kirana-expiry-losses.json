@@ -1,0 +1,62 @@
+{
+  "slug": "2026-12-01-kirana-expiry-losses",
+  "date": "2026-12-01",
+  "short": "Kirana expiry losses",
+  "title": "Why do small shopkeepers in India lose money on expired stock that distributors won't take back?",
+  "industry": "Retail & FMCG",
+  "score": 72,
+  "summary": "Kirana owners write off expired packets because return claims are slow, unclear and easy to reject. Here's \"ShelfLife\", an expiry-and-claims assistant a small team could build with Claude in a weekend.",
+  "who": "Neighbourhood kirana and general-trade shop owners, and the small distributors and stockists who supply them. Products near expiry sit on shelves unnoticed, and when the shop tries to return them, the claim depends on each brand's policy, paperwork and the distributor's goodwill.",
+  "facts": [
+    "**Where this came from:** No single problem list covered this, so it was built from trade and complaint sources: a general-trade returns guide from [Kirana Club](https://kirana.club/resources/fmcg-returns-expiry-damages-gt), a [Product Hunt discussion](https://www.producthunt.com/p/claimds-b2b-rebates-tpm-claims-for-smb/expiry-and-breakage-returns-who-collects-who-pays-and-how-it-settles) on who pays for expiry returns, retailer complaints on [ConsumerComplaints.in](https://www.consumercomplaints.in/pepsico-india-return-of-products-expiry-c3410671) and a legal Q&A on [LawRato](https://lawrato.com/recovery-legal-advice/manufacturer-not-taking-back-expired-goods-what-can-i-do-5454) from shopkeepers whose expired goods were not taken back.",
+    "**Returns are a real line item.** A vendor guide gives the example that a 6–8% returns rate on Rs 5 crore of primary sales in a new state means Rs 30–40 lakh of product coming back or becoming a claim in year one ([Kirana Club](https://kirana.club/resources/fmcg-returns-expiry-damages-gt)). Treat it as an illustration, not a measured average.",
+    "**There is no standard rule.** Expired or damaged stock moves from retailer to stockist to company and is settled by a credit note or replacement stock; who collects, who pays and the time window are set by each brand's return policy, not by a general industry rule ([Product Hunt discussion](https://www.producthunt.com/p/claimds-b2b-rebates-tpm-claims-for-smb/expiry-and-breakage-returns-who-collects-who-pays-and-how-it-settles)).",
+    "**Evidence decides claims.** The same guide says damage claims must be raised within 48 hours of delivery with photos, and that requiring photo, delivery note and batch number cuts fraudulent claims sharply ([Kirana Club](https://kirana.club/resources/fmcg-returns-expiry-damages-gt)).",
+    "**Kiranas are under margin pressure.** The All India Consumer Products Distributors Federation estimates about two lakh kirana stores shut in a year and alleges brands push near-expiry stock through quick commerce at deep discounts ([Storyboard18](https://www.storyboard18.com/how-it-works/fmcg-cos-dumping-near-expiry-products-through-quick-commerce-aicpdf-46716.htm)). That is an association estimate."
+  ],
+  "players": "Billing and inventory apps used by kiranas track stock but rarely manage expiry claims end to end. Vendors such as [Commmerce](https://commmerce.com/blog/how-indian-kirana-stores-cut-dead-stock-demand-forecasting/) pitch demand forecasting to cut dead stock, and ClaimDS targets brand-side claims and rebates. We didn't find a simple shop-side tool that watches expiry dates and builds a claim the distributor can't easily reject.",
+  "pitch": "\"ShelfLife\" photographs a kirana's shelves and invoices, warns the owner 30 days before stock expires, and builds a ready-to-submit return claim with batch numbers, invoice references and photos.",
+  "features": [
+    ["Snap-to-stock", "Photograph a purchase invoice or a shelf; it reads product, batch, MRP and expiry date into a simple stock list."],
+    ["Expiry radar", "A WhatsApp-style daily list of items expiring in 30, 15 and 7 days, with a suggestion to discount, move or return each."],
+    ["Claim builder", "Assembles a return claim per distributor with invoice number, batch, quantity, photos and the brand's return window, in English or Hindi."],
+    ["Claim tracker", "Tracks each claim until a credit note or replacement arrives, and sends polite reminders to the distributor."],
+    ["Order sense", "Flags products that expire on the shelf repeatedly so the owner orders less next time."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the mobile-friendly web app, database, tests and deployment."],
+    ["Claude API in the product", "Reads invoice and label photos into structured stock records and drafts claims and reminders."],
+    ["Skills", "A \"returns-policy\" skill holds each brand's return window and evidence rules, so claims follow the same checked source."],
+    ["Artifacts", "A clickable demo of the expiry radar and claim to show shop owners and distributors before the app exists."],
+    ["Connectors (MCP)", "Google Drive or Sheets during pilots to store claims; Vercel to deploy."],
+    ["Scheduled tasks", "A daily expiry sweep and a weekly claim-status reminder run."]
+  ],
+  "plan": [
+    ["Saturday morning — field data", "Visit three kiranas. Photograph 30 invoices and 50 product labels and note how each owner handles expired stock today."],
+    ["Saturday midday — prototype", "Ask Claude for an artifact showing the expiry radar and a sample claim. Show it to the owners and one distributor."],
+    ["Saturday afternoon — extraction", "Use the starter prompt in Claude Code to build photo upload and extraction. Test it on the 80 photos and fix misses."],
+    ["Saturday evening — radar", "Add expiry buckets and alerts as plain code, with dates checked by tests rather than the model."],
+    ["Sunday morning — claim builder", "Write the returns-policy skill for five common brands and generate claims grouped by distributor."],
+    ["Sunday afternoon — tracker and ship", "Add claim status and reminders, deploy to Vercel, and add phone-number login."],
+    ["Sunday evening — pilot", "Onboard five shops through one distributor and set a scheduled task to count claims raised and settled each week."]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres web app called \"ShelfLife\" for Indian kirana shops.\n\nFlow: owner photographs a purchase invoice or product label -> Claude API extracts JSON\n(product_name, brand, batch, mrp, quantity, mfg_date, expiry_date, distributor, invoice_no, confidence)\n-> owner confirms or edits -> stock list.\nDaily: list items expiring in 30/15/7 days with suggested action (discount, return, move).\nReturns: group expiring or expired items by distributor and build a claim (PDF + share text in English/Hindi)\nwith invoice refs, batch numbers, photos and the brand's return window.\nTrack claim status until credit note or replacement is recorded.\n\nRules:\n- Keep brand return rules in /rules/returns.md, loaded into the prompt. If a brand is missing, say \"policy unknown\"; never guess.\n- Date maths and expiry buckets are deterministic code with unit tests, never model output.\n- Low-confidence extractions must be shown to the owner for confirmation.\n- Store photos for 90 days only.\n\nStart by proposing the schema and file structure, then build upload and extraction first,\nwith a test script that runs extraction over /fixtures and compares it with expected JSON.",
+  "pricing": [
+    "Free: up to 100 tracked items and expiry alerts.",
+    "Rs 199 a month per shop: unlimited items, claim builder and tracker.",
+    "Rs 1,999 a month per distributor: a dashboard of claims from all their shops.",
+    "Pricing is a starting guess and has not been validated."
+  ],
+  "risk": "Shop owners may not photograph invoices consistently, and distributors may still refuse claims however well documented they are.",
+  "test": "Before building, run a manual version for 10 shops for two weeks: collect invoice photos on WhatsApp, send expiry lists and draft claims by hand using Claude. Count how many owners keep sending photos and how many claims settle. A reasonable bar: 6 of 10 owners stay active and at least half the claims settle.",
+  "caution": "Selling expired food is an offence under food safety rules, so the app should never suggest discounting items already past expiry. Return terms are contractual and differ by brand and distributor.",
+  "sources": [
+    ["Kirana Club: How FMCG brands handle returns, expiry and damages in general trade", "https://kirana.club/resources/fmcg-returns-expiry-damages-gt"],
+    ["Product Hunt discussion: Expiry and breakage returns, who collects and who pays", "https://www.producthunt.com/p/claimds-b2b-rebates-tpm-claims-for-smb/expiry-and-breakage-returns-who-collects-who-pays-and-how-it-settles"],
+    ["Storyboard18: FMCG cos dumping near-expiry products through quick commerce", "https://www.storyboard18.com/how-it-works/fmcg-cos-dumping-near-expiry-products-through-quick-commerce-aicpdf-46716.htm"],
+    ["Commmerce: Kirana stores cut dead stock with demand forecasting", "https://commmerce.com/blog/how-indian-kirana-stores-cut-dead-stock-demand-forecasting/"],
+    ["ConsumerComplaints.in: Return of products on expiry", "https://www.consumercomplaints.in/pepsico-india-return-of-products-expiry-c3410671"],
+    ["LawRato: Manufacturer not taking back expired goods", "https://lawrato.com/recovery-legal-advice/manufacturer-not-taking-back-expired-goods-what-can-i-do-5454"]
+  ],
+  "take": "Expired stock is money the shop owner already paid for, so every unclaimed packet is a direct loss. The build is simple; the real work is getting photos in every day, so I would make the WhatsApp-style daily list so useful that owners want to open it."
+}
