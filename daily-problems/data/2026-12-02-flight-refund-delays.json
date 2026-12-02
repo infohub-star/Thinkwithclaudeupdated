@@ -1,0 +1,65 @@
+{
+  "slug": "2026-12-02-flight-refund-delays",
+  "date": "2026-12-02",
+  "short": "Flight refund delays",
+  "title": "Why do Indian flyers wait weeks to get their money back when an airline cancels their flight?",
+  "industry": "Travel & Aviation",
+  "score": 74,
+  "summary": "When a flight is cancelled, Indian travellers are pushed into credit shells, long call queues and repeated complaints before refunds arrive. Here's \"RefundPilot\", a refund-claim assistant a small team could build with Claude in a weekend.",
+  "who": "Domestic and international flyers in India whose flights are cancelled, rescheduled or heavily delayed, especially those who booked through travel agents or booking apps. Small travel agencies and corporate travel desks feel it too, because they chase refunds on behalf of many passengers at once.",
+  "facts": [
+    "**Where this came from:** No single problem list covered this, so it was built from government data reported in the news ([Business Today](https://www.businesstoday.in/latest/economy/story/blame-it-on-the-indigo-fiasco-air-ticket-refund-complaints-up-233-in-2025-544029-2026-07-20), [The Tribune](https://www.tribuneindia.com/news/india/amid-frequent-disruptions-flyers-filed-42000-plaints-in-3-5-months/)) and repeated passenger complaints on travel forums such as [FlyerTalk](https://www.flyertalk.com/forum/india-based-airlines/2178641-indigo-refund-failed-transaction.html) and [Team-BHP](https://www.team-bhp.com/forum/shifting-gears/241490-air-india-refunds-real-scam.html).",
+    "**Complaints more than tripled.** Ministry of Civil Aviation data shows 4,386 refund complaints filed in 2025, up from 1,315 in 2024, a 233% rise, based on airline submissions ([Business Today](https://www.businesstoday.in/latest/economy/story/blame-it-on-the-indigo-fiasco-air-ticket-refund-complaints-up-233-in-2025-544029-2026-07-20)).",
+    "**Disruption drives volume.** The government's passenger assistance control room and AirSewa portal received 42,122 complaints between 10 December 2025 and 27 March 2026, of which 19,722 were about refunds and cancellations ([The Tribune](https://www.tribuneindia.com/news/india/amid-frequent-disruptions-flyers-filed-42000-plaints-in-3-5-months/)).",
+    "**Passengers often don't know their rights.** Under DGCA rules as summarised by Skyscanner, a cancellation notified at the airport can carry compensation of up to Rs 10,000 depending on flight time, and claims can be made within two years ([Skyscanner India](https://www.skyscanner.co.in/flights/advice/flight-cancellation-compensation-for-passengers-in-india)).",
+    "**Individual losses can be large.** One flyer reported losing about Rs 40,000 of a Rs 1 lakh Bali booking after two cancellations ([Business Today](https://www.businesstoday.in/amp/latest/trends/story/indigo-flyer-booked-rs1-lakh-bali-tickets-two-cancellations-later-she-says-rs40000-vanished-536397-2026-06-11))."
+  ],
+  "players": "Global claim firms such as [AirHelp](https://www.airhelp.com/en/flight-disruptions/indigo-bali-flights-refund-dispute-12062026/) focus mainly on European and US compensation rules. In India, passengers rely on the government's [AirSewa](https://www.skyscanner.co.in/flights/advice/flight-cancellation-compensation-for-passengers-in-india) portal and the [National Consumer Helpline](https://consumerhelpline.gov.in/public/successstorydetails/352). We didn't find a consumer tool that reads a passenger's own booking and builds a DGCA-based refund and compensation claim for Indian flights.",
+  "pitch": "\"RefundPilot\" reads your cancellation email or booking, tells you what refund and compensation you are owed under DGCA rules, and files and follows up the claim until the money arrives.",
+  "features": [
+    ["Booking reader", "Forward the airline or agent email; it extracts PNR, route, fare, payment mode, booking channel and the cancellation notice time."],
+    ["Entitlement check", "Applies DGCA rules on notice period, delay length and block time to show refund and compensation owed, with the rule quoted."],
+    ["Claim drafter", "Writes a firm, polite claim to the airline or agent, and refuses credit-shell-only offers when cash refund is due."],
+    ["Escalation ladder", "If no reply within set days, it drafts the AirSewa complaint and then a National Consumer Helpline complaint with the full timeline."],
+    ["Agent dashboard", "Travel agencies and company travel desks track every pending refund across passengers in one list."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the web app, email-forwarding inbox, database, tests and deployment."],
+    ["Claude API in the product", "Reads booking and cancellation emails into structured data and drafts claims and escalations."],
+    ["Skills", "A \"dgca-passenger-rights\" skill holds the current rules and compensation tables so every answer applies them the same way."],
+    ["Artifacts", "Prototype the entitlement calculator and claim screens in an afternoon to show test users."],
+    ["Connectors / MCP", "Gmail access (with consent) finds airline emails automatically instead of asking users to forward them."],
+    ["Scheduled tasks", "Daily checks on open claims send reminders and trigger the next escalation step."]
+  ],
+  "plan": [
+    ["Saturday morning — collect cases", "Gather 30 real (anonymised) cancellation emails from friends, agents and colleagues across four airlines and two booking apps."],
+    ["Saturday midday — rules skill", "Write the DGCA rules as a skill and test Claude's entitlement answers against 10 hand-checked cases."],
+    ["Saturday afternoon — prototype", "Ask Claude for an artifact: paste an email, see refund owed, compensation owed and a draft claim."],
+    ["Saturday evening — app skeleton", "Use Claude Code to build the Next.js app, Postgres schema and email-in address."],
+    ["Sunday morning — escalation", "Add the claim tracker, reminder schedule and AirSewa and consumer helpline drafts."],
+    ["Sunday midday — agent view", "Add a multi-passenger dashboard for travel agencies."],
+    ["Sunday afternoon — test", "Run all 30 cases end to end and fix wrong entitlements."],
+    ["Sunday evening — launch", "Share with five travel agents and 20 recent flyers and track replies from airlines."]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres web app called \"RefundPilot\" for Indian air passengers.\n\nFlow: user forwards or pastes an airline/agent cancellation email -> Claude API extracts JSON\n(pnr, airline, route, domestic_or_international, fare, payment_mode, booking_channel, scheduled_departure, cancellation_notified_at, block_time_minutes).\n\nThen apply a rules module (load from /skills/dgca-passenger-rights.md, keep rules as data, not hard-coded) to compute refund_due, compensation_due, and the rule cited.\n\nGenerate a claim email to the airline or agent. Create a claim record with status (drafted, sent, replied, escalated_airsewa, escalated_nch, paid) and a daily job that sends reminders and drafts the next escalation after 7 and 21 days.\n\nAdd an agent dashboard listing claims across passengers. Include unit tests for the rules module with at least 10 cases. Never invent rules: if a case is unclear, say so and suggest the user check with the airline or DGCA.",
+  "pricing": [
+    "Free: entitlement check and one claim draft.",
+    "Rs 299 per claim for full follow-up and escalation, or 10% of compensation recovered, whichever the user chooses.",
+    "Rs 2,999 a month for travel agencies tracking unlimited passenger refunds.",
+    "Pricing is a starting guess and has not been validated."
+  ],
+  "risk": "Airlines may pay most refunds eventually without help, so passengers may not pay for a tool unless it recovers compensation they would not otherwise have claimed.",
+  "test": "Before building, run a manual service for 20 recent cancellations: read each email, work out entitlements by hand with Claude, send the claims and track outcomes for three weeks. A reasonable bar: at least 8 recover money faster or recover compensation they did not know about.",
+  "caution": "Compensation rules depend on DGCA circulars that change, and the tool gives information rather than legal advice. Accessing users' email needs clear consent and careful data handling under India's data protection law.",
+  "sources": [
+    ["Business Today: Air ticket refund complaints up 233% in 2025", "https://www.businesstoday.in/latest/economy/story/blame-it-on-the-indigo-fiasco-air-ticket-refund-complaints-up-233-in-2025-544029-2026-07-20"],
+    ["The Tribune: Flyers filed 42,000 complaints in 3.5 months", "https://www.tribuneindia.com/news/india/amid-frequent-disruptions-flyers-filed-42000-plaints-in-3-5-months/"],
+    ["Skyscanner India: Flight cancellation compensation for passengers in India", "https://www.skyscanner.co.in/flights/advice/flight-cancellation-compensation-for-passengers-in-india"],
+    ["Business Today: IndiGo flyer says Rs 40,000 vanished after two cancellations", "https://www.businesstoday.in/amp/latest/trends/story/indigo-flyer-booked-rs1-lakh-bali-tickets-two-cancellations-later-she-says-rs40000-vanished-536397-2026-06-11"],
+    ["AirHelp: IndiGo Bali flights refund dispute", "https://www.airhelp.com/en/flight-disruptions/indigo-bali-flights-refund-dispute-12062026/"],
+    ["FlyerTalk: IndiGo refund failed transaction", "https://www.flyertalk.com/forum/india-based-airlines/2178641-indigo-refund-failed-transaction.html"],
+    ["Team-BHP: Air India refunds discussion", "https://www.team-bhp.com/forum/shifting-gears/241490-air-india-refunds-real-scam.html"],
+    ["National Consumer Helpline success story", "https://consumerhelpline.gov.in/public/successstorydetails/352"]
+  ],
+  "take": "Most flyers accept a credit shell or give up because chasing a refund is tiring, not because they are not owed money. The rules engine is the easy part; the value is the follow-up that never forgets, so I would start with travel agents who chase dozens of refunds every month."
+}
