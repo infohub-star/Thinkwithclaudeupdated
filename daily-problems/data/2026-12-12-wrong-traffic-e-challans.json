@@ -1,0 +1,119 @@
+{
+  "slug": "2026-12-12-wrong-traffic-e-challans",
+  "date": "2026-12-12",
+  "short": "Wrong e-challans",
+  "title": "Why do Indian vehicle owners get traffic e-challans for violations they never committed, and struggle to get them cancelled?",
+  "industry": "Mobility & GovTech",
+  "score": 72,
+  "summary": "Camera-issued challans sometimes reach the wrong vehicle. Here is \"ChallanCheck\", which flags them and prepares the contest before the deadline.",
+  "who": "Car and two-wheeler owners, and more sharply fleet, rental and logistics firms where one wrong challan can block a sale or renewal.",
+  "facts": [
+    "About Rs 49,194 crore was recoverable on e-challans nationwide, and the Supreme Court directed states to restrict services for unpaid ones ([LiveLaw](https://www.livelaw.in/top-stories/impound-vehicles-with-unpaid-e-challans-freeze-online-services-supreme-court-orders-notes-over-23000-crore-traffic-fines-pending-552686)).",
+    "Challans rose from 27 million in 2019 to 80 million in 2024 ([Business Standard](https://www.business-standard.com/industry/auto/e-challan-backlog-swells-beyond-courts-125081801112_1.html)).",
+    "Rules of January 2026 give 45 days to pay or contest, and 30 days for the authority to decide ([LiveLaw](https://www.livelaw.in/articles/pay-first-ask-later-echallan-enforcement-grievance-system-561646)).",
+    "**Where this came from:** news and legal reporting plus owner accounts such as this one on [Team-BHP](https://www.team-bhp.com/news/got-wrong-e-challan-my-car-goa-how-i-got-issue-resolved)."
+  ],
+  "players": "Parivahan shows challans and accepts contests, car platforms offer look-up and payment, and Lawyered handles court challans. None focuses on spotting likely-wrong challans across a fleet.",
+  "pitch": "\"ChallanCheck\" watches your vehicles, flags challans that look wrong and drafts the contest with evidence before the deadline.",
+  "features": [
+    [
+      "Fleet watch",
+      "Lists new challans for your vehicles."
+    ],
+    [
+      "Wrong-challan check",
+      "Compares the photo with your vehicle and trip log."
+    ],
+    [
+      "Contest drafter",
+      "Writes a polite contest with evidence."
+    ],
+    [
+      "Deadline tracker",
+      "Shows days left to pay or contest."
+    ],
+    [
+      "Clean-record report",
+      "One page per vehicle."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app and tests."
+    ],
+    [
+      "Claude API in the product",
+      "Reads challan images and drafts contests."
+    ],
+    [
+      "Skills",
+      "Holds the contest rules."
+    ],
+    [
+      "Connectors (MCP)",
+      "Sheets for fleet lists."
+    ],
+    [
+      "Scheduled tasks",
+      "Daily deadline digest."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning",
+      "Gather 30 real challans, including 5 believed wrong."
+    ],
+    [
+      "Saturday midday",
+      "Write the contest rules as a skill."
+    ],
+    [
+      "Saturday afternoon",
+      "Build the photo comparison."
+    ],
+    [
+      "Saturday evening",
+      "Draft contests and have owners review them."
+    ],
+    [
+      "Sunday morning",
+      "Build the web app."
+    ],
+    [
+      "Sunday midday",
+      "Add daily alerts."
+    ],
+    [
+      "Sunday afternoon",
+      "Add the fleet view."
+    ],
+    [
+      "Sunday evening",
+      "Test all 30 cases."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"ChallanCheck\". Users add vehicles and upload challan details and photos. Use the Claude API to compare the photo and offence with the vehicle and give a mismatch score with reasons. Draft a contest with an evidence checklist, track the 45-day and 30-day clocks, send a daily digest and a PDF report per vehicle. Do not scrape government sites or automate logins. Test the deadline logic.",
+  "pricing": [
+    "Free for up to 2 vehicles.",
+    "Rs 199 a year per personal vehicle.",
+    "Rs 49 per vehicle a month for fleets of 10 or more."
+  ],
+  "risk": "Most challans may be correct, so owners may not pay to catch the few wrong ones.",
+  "test": "Review six months of challans from three small fleets. Build only if at least 1 in 20 is contestable and fleets say they would pay.",
+  "caution": "This is information, not legal advice. Users file contests themselves on the official portal. Protect vehicle and location data.",
+  "sources": [
+    [
+      "LiveLaw: e-challan grievance system",
+      "https://www.livelaw.in/articles/pay-first-ask-later-echallan-enforcement-grievance-system-561646"
+    ],
+    [
+      "Business Standard: e-challan backlog",
+      "https://www.business-standard.com/industry/auto/e-challan-backlog-swells-beyond-courts-125081801112_1.html"
+    ],
+    [
+      "Team-BHP: a wrong e-challan",
+      "https://www.team-bhp.com/news/got-wrong-e-challan-my-car-goa-how-i-got-issue-resolved"
+    ]
+  ]
+}

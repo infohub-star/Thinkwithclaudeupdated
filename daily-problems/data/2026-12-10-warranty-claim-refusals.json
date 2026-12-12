@@ -1,0 +1,119 @@
+{
+  "slug": "2026-12-10-warranty-claim-refusals",
+  "date": "2026-12-10",
+  "short": "Warranty claim refusals",
+  "title": "Why do Indian consumers struggle to get warranty claims honoured on appliances and gadgets?",
+  "industry": "Consumer Services",
+  "score": 74,
+  "summary": "Missing invoices and unclear start dates sink warranty claims. Here is \"Warranty Wallet\", which stores proof and drafts the escalation.",
+  "who": "Households and small offices buying appliances and gadgets who cannot find the invoice, do not know the warranty start date, or get refused without a written reason.",
+  "facts": [
+    "The National Consumer Helpline received over 5.1 lakh complaints against e-commerce platforms in 2025, including 60,969 about defective or damaged products ([Inc42](https://inc42.com/buzz/5-1-lakh-complaints-filed-against-ecommerce-platforms-in-2025-govt/)).",
+    "Law students complained that some sellers start warranty from the order date rather than installation ([Bar and Bench](https://www.barandbench.com/Law-School/unwarranted-unfair-and-exploitative-trade-practices)).",
+    "Consumers can use the 1915 helpline, and e-Jagriti filing is free up to Rs 5 lakh ([RTI Wiki](https://righttoinformation.wiki/warranty-rejected-nch-consumer-court-india)).",
+    "**Where this came from:** recurring complaints in the reports above and on [ConsumerComplaints.in](https://www.consumercomplaints.in/reliance-digital-refusal-to-repair-under-extende-warranty-c3540546)."
+  ],
+  "players": "OneAssist and Onsitego sell extended warranties, and trackers such as Totoko store bills. We found no tool that turns a refusal into an evidenced escalation.",
+  "pitch": "\"Warranty Wallet\" stores invoices, works out the warranty end date and drafts the complaint when a claim is refused.",
+  "features": [
+    [
+      "Snap and store",
+      "Reads invoices from photos or email."
+    ],
+    [
+      "Warranty date",
+      "Uses delivery or installation where terms allow."
+    ],
+    [
+      "Refusal decoder",
+      "Lists the reason and counter-evidence."
+    ],
+    [
+      "Escalation ladder",
+      "Brand email, helpline, notice and filing summary."
+    ],
+    [
+      "Expiry nudges",
+      "Reminds you before cover ends."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app."
+    ],
+    [
+      "Claude API in the product",
+      "Reads invoices and drafts complaints."
+    ],
+    [
+      "Skills",
+      "Holds lawyer-checked escalation steps."
+    ],
+    [
+      "Connectors (MCP)",
+      "Imports order emails from Gmail."
+    ],
+    [
+      "Scheduled tasks",
+      "Sends reminders and chases complaints."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning",
+      "Collect 20 invoices and refusals and write the skill."
+    ],
+    [
+      "Saturday midday",
+      "Show a prototype to 5 people with refusals."
+    ],
+    [
+      "Saturday afternoon",
+      "Build invoice extraction."
+    ],
+    [
+      "Saturday evening",
+      "Add expiry logic and reminders."
+    ],
+    [
+      "Sunday morning",
+      "Add the refusal decoder."
+    ],
+    [
+      "Sunday midday",
+      "Add escalation drafts."
+    ],
+    [
+      "Sunday afternoon",
+      "Add email import and dashboard."
+    ],
+    [
+      "Sunday evening",
+      "Deploy and onboard 10 users."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"Warranty Wallet\". Use the Claude API to read invoices into product, serial number, purchase, delivery and installation dates and warranty months. Compute the end date and flag unclear cases. For a refusal, classify the reason, quote the matching term, list missing evidence and draft a brand email, helpline complaint, 15-day notice and filing summary. Load legal steps from /skills/warranty-escalation.md, never invent law, and test the date logic.",
+  "pricing": [
+    "Free for up to 5 products.",
+    "Rs 99 a month for unlimited products and the decoder.",
+    "Rs 499 per escalation pack."
+  ],
+  "risk": "People rarely upload invoices before something breaks.",
+  "test": "Handle the claim flow by hand for 15 people with a refusal. A fair bar is 8 filing and 4 getting a result.",
+  "caution": "This is general information, not legal advice. Limits, fees and timelines change, so have a lawyer review the steps.",
+  "sources": [
+    [
+      "Inc42: e-commerce complaints",
+      "https://inc42.com/buzz/5-1-lakh-complaints-filed-against-ecommerce-platforms-in-2025-govt/"
+    ],
+    [
+      "RTI Wiki: warranty rejected",
+      "https://righttoinformation.wiki/warranty-rejected-nch-consumer-court-india"
+    ],
+    [
+      "Bar and Bench: warranty practices",
+      "https://www.barandbench.com/Law-School/unwarranted-unfair-and-exploitative-trade-practices"
+    ]
+  ]
+}

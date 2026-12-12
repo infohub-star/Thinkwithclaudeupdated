@@ -1,0 +1,119 @@
+{
+  "slug": "2026-12-11-credit-report-errors",
+  "date": "2026-12-11",
+  "short": "Credit report errors",
+  "title": "Why do Indians get loans rejected because of errors in their credit report that take months to fix?",
+  "industry": "Fintech & Personal Finance",
+  "score": 72,
+  "summary": "A wrong line in a credit report can stall a loan. Here is \"ScoreFix\", which finds errors, drafts disputes and tracks the deadline.",
+  "who": "Salaried and first-time borrowers and small business owners who discover a wrong entry when a loan or card is refused, and the advisers who help them.",
+  "facts": [
+    "TransUnion CIBIL received 22,94,855 complaints in 2024-25, of which 5,80,259 were linked to its own errors ([Lokmat Times / IANS](https://www.lokmattimes.com/business/cibil-receives-over-22-lakh-complaints-in-2024-25-58-lakh-due-to-its-errors)).",
+    "Common errors include closed loans shown as open, unknown loans and duplicates ([Business Standard](https://www.business-standard.com/finance/personal-finance/correcting-errors-raise-dispute-on-credit-bureau-website-alert-lender-125070700495_1.html)).",
+    "Under RBI's framework, Rs 100 a day is payable if a complaint is not resolved within 30 days ([CIBIL](https://www.cibil.com/framework-for-compensation)).",
+    "There are four bureaus, and each needs its own dispute ([Business Standard](https://www.business-standard.com/finance/personal-finance/correcting-errors-raise-dispute-on-credit-bureau-website-alert-lender-125070700495_1.html))."
+  ],
+  "players": "Each bureau runs a dispute centre, credit-score apps show reports, and the RBI Ombudsman handles escalations. We found no consumer tool that does all of this across bureaus.",
+  "pitch": "\"ScoreFix\" reads your four bureau reports, flags wrong entries, drafts disputes with proof and tracks them until corrected.",
+  "features": [
+    [
+      "Report reader",
+      "Lists every account from each report."
+    ],
+    [
+      "Error spotter",
+      "Compares accounts with closure letters."
+    ],
+    [
+      "Dispute drafter",
+      "Writes bureau and lender letters."
+    ],
+    [
+      "Compensation clock",
+      "Tracks days and drafts the next claim."
+    ],
+    [
+      "Adviser view",
+      "Tracks many clients' disputes."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app and upload pipeline."
+    ],
+    [
+      "Claude API in the product",
+      "Reads reports and letters and drafts disputes."
+    ],
+    [
+      "Skills",
+      "Holds timelines and bureau formats."
+    ],
+    [
+      "Artifacts",
+      "Prototypes the screens."
+    ],
+    [
+      "Scheduled tasks",
+      "Daily checks on open disputes."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning",
+      "Gather 20 anonymised reports with known errors."
+    ],
+    [
+      "Saturday midday",
+      "Write the rules skill and check 5 letters."
+    ],
+    [
+      "Saturday afternoon",
+      "Prototype the error view."
+    ],
+    [
+      "Saturday evening",
+      "Build the app with secure upload."
+    ],
+    [
+      "Sunday morning",
+      "Add report parsing and matching."
+    ],
+    [
+      "Sunday midday",
+      "Add the tracker and escalations."
+    ],
+    [
+      "Sunday afternoon",
+      "Pilot with 10 users."
+    ],
+    [
+      "Sunday evening",
+      "Review errors and fix prompts."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"ScoreFix\". Users upload credit reports and closure letters. Use the Claude API to extract each account, then flag closed-but-open, duplicate, unknown and wrong-default entries. Load rules from /skills/credit-dispute-rules.md, draft a bureau dispute and lender letter, count days and draft the compensation claim after day 30. Encrypt uploads, delete source files after 30 days, mask account numbers and test with sample reports. Show the plan before writing code.",
+  "pricing": [
+    "Free check of one report.",
+    "Rs 499 per dispute pack with tracking.",
+    "Rs 1,999 a month for advisers."
+  ],
+  "risk": "Most people find errors only when a loan is refused, so demand may be one-off and the free bureau form may feel good enough.",
+  "test": "Run the service by hand for 15 clients through three loan agents. A fair bar is 10 errors corrected faster and 5 willing to pay.",
+  "caution": "Credit data is sensitive. The tool gives information, not legal advice, and must not promise a higher score.",
+  "sources": [
+    [
+      "Lokmat Times: CIBIL complaints",
+      "https://www.lokmattimes.com/business/cibil-receives-over-22-lakh-complaints-in-2024-25-58-lakh-due-to-its-errors"
+    ],
+    [
+      "Business Standard: correcting errors",
+      "https://www.business-standard.com/finance/personal-finance/correcting-errors-raise-dispute-on-credit-bureau-website-alert-lender-125070700495_1.html"
+    ],
+    [
+      "CIBIL: compensation framework",
+      "https://www.cibil.com/framework-for-compensation"
+    ]
+  ]
+}

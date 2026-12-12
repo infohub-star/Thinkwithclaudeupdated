@@ -1,0 +1,119 @@
+{
+  "slug": "2026-12-06-fastag-wrong-deductions",
+  "date": "2026-12-06",
+  "short": "FASTag wrong deductions",
+  "title": "Why do Indian drivers get charged toll for trips they never made, and struggle to get the money back?",
+  "industry": "Transport & Mobility",
+  "score": 68,
+  "summary": "FASTag sometimes debits drivers for plazas they never crossed. Here is \"TollBack\", which flags suspect debits and follows up refunds.",
+  "who": "Private car owners, and more sharply fleet, taxi and logistics operators, for whom small wrong debits across many vehicles are hard to spot.",
+  "facts": [
+    "NHAI has refunded toll charges in nearly 18 lakh FASTag error cases ([Ground News](https://ground.news/article/fastag-errors-exposed-toll-deducted-even-when-vehicles-were-parked-nhai-refunds-18-lakh-users-pune-pulse)).",
+    "Toll operators were fined Rs 1 lakh per violation in at least 250 cases ([Business Standard](https://www.business-standard.com/india-news/nhai-fastag-false-toll-deductions-penalty-125030300322_1.html)).",
+    "A Bengaluru driver was charged while at home and did not bother complaining over Rs 30 ([Deccan Herald](https://www.deccanherald.com/india/karnataka/bengaluru/toll-deducted-but-car-was-at-home-2825885)).",
+    "**Where this came from:** news reports, including [Onmanorama](https://www.onmanorama.com/news/kerala/2026/07/19/fastag-fraud-recovery.amp.html), and repeated driver complaints on motoring forums."
+  ],
+  "players": "The 1033 helpline, IHMCL chargebacks and bank dispute desks handle complaints. We found no tool that flags impossible trips and files disputes.",
+  "pitch": "\"TollBack\" reads your FASTag alerts, flags tolls your vehicle could not have crossed, and follows up the refund claim.",
+  "features": [
+    [
+      "Alert reader",
+      "Turns SMS and email alerts into a list."
+    ],
+    [
+      "Trip check",
+      "Flags impossible trips and double charges."
+    ],
+    [
+      "Dispute drafter",
+      "Writes the claim with evidence."
+    ],
+    [
+      "Tracker",
+      "Reminds you until it is resolved."
+    ],
+    [
+      "Fleet view",
+      "Shows money recovered across vehicles."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app, parser and tests."
+    ],
+    [
+      "Claude API in the product",
+      "Reads alerts and drafts disputes."
+    ],
+    [
+      "Skills",
+      "Holds the dispute rules."
+    ],
+    [
+      "Connectors (MCP)",
+      "Gmail access with consent."
+    ],
+    [
+      "Scheduled tasks",
+      "Daily scans and reminders."
+    ]
+  ],
+  "plan": [
+    [
+      "Step 1",
+      "Collect 50 anonymised alerts from 4 or more banks."
+    ],
+    [
+      "Step 2",
+      "Build the parser and check accuracy by hand."
+    ],
+    [
+      "Step 3",
+      "Add double-charge and impossible-trip rules."
+    ],
+    [
+      "Step 4",
+      "Prototype the screens."
+    ],
+    [
+      "Step 5",
+      "Build the web app with email intake."
+    ],
+    [
+      "Step 6",
+      "Add dispute drafts and reminders."
+    ],
+    [
+      "Step 7",
+      "Add the fleet dashboard."
+    ],
+    [
+      "Step 8",
+      "Launch to 20 drivers and 2 fleet operators."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"TollBack\" for Indian FASTag users and small fleets. Use the Claude API to parse pasted alerts into bank, vehicle, plaza, time, amount and transaction ID. Flag a double charge within 30 minutes, implied speed above 120 km/h, or a vehicle marked parked. Draft disputes to the bank and falsededuction@ihmcl.com, set reminders at 7 and 21 days, add a fleet view and 10 tests. Never state a debit is certainly wrong.",
+  "pricing": [
+    "Free for one vehicle.",
+    "Rs 99 per vehicle a month for families.",
+    "Rs 49 per vehicle a month for fleets of 10 or more."
+  ],
+  "risk": "Wrong debits may be too small or rare for people to pay for help.",
+  "test": "Check one month of statements from 3 fleet operators by hand. A fair bar is suspect debits exceeding the planned fee for 2 of them.",
+  "caution": "The tool only flags suspects; the bank or toll authority decides refunds. Message and email access needs consent.",
+  "sources": [
+    [
+      "Business Standard: false toll penalties",
+      "https://www.business-standard.com/india-news/nhai-fastag-false-toll-deductions-penalty-125030300322_1.html"
+    ],
+    [
+      "Ground News: FASTag errors",
+      "https://ground.news/article/fastag-errors-exposed-toll-deducted-even-when-vehicles-were-parked-nhai-refunds-18-lakh-users-pune-pulse"
+    ],
+    [
+      "Deccan Herald: toll deducted at home",
+      "https://www.deccanherald.com/india/karnataka/bengaluru/toll-deducted-but-car-was-at-home-2825885"
+    ]
+  ]
+}

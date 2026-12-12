@@ -1,0 +1,111 @@
+{
+  "slug": "2026-12-05-pf-claim-rejections",
+  "date": "2026-12-05",
+  "short": "PF claim rejections",
+  "title": "Why do so many Indian employees get their provident fund withdrawal claims rejected again and again?",
+  "industry": "HR & Payroll",
+  "score": 78,
+  "summary": "PF claims often bounce over small record mismatches. Here is \"PF Ready\", a pre-filing check that finds them before you apply.",
+  "who": "Salaried employees who change jobs, face an emergency or retire. HR and payroll teams at small and mid-sized firms handle the follow-up.",
+  "facts": [
+    "About 796 lakh claims were filed in 2024-25 and nearly 174 lakh were rejected ([Business Today](https://www.businesstoday.in/personal-finance/news/story/epfos-instant-pf-withdrawal-promise-has-a-catch-one-in-five-claims-still-gets-rejected-541466-2026-07-07)).",
+    "Common causes are name or date of birth mismatches, unverified bank accounts, multiple UANs and a missing exit date ([Business Today](https://www.businesstoday.in/personal-finance/news/story/epfos-instant-pf-withdrawal-promise-has-a-catch-one-in-five-claims-still-gets-rejected-541466-2026-07-07)).",
+    "The average rejection rate was 27% for 2019-24 against 17% for 2014-19 ([Factly](https://factly.in/epfo-claim-rejection-rate-at-26-in-2023-24)).",
+    "**Where this came from:** the EPFO data above and long-running member complaints on [Team-BHP](https://www.team-bhp.com/forum/shifting-gears/46474-provident-fund-thread-100.html) and [CAclubindia](https://www.caclubindia.com/experts/pf-withdrawal-rejected-2861724.asp)."
+  ],
+  "players": "Kustodian offers guided recovery of stuck funds, and banks and fintechs publish how-to guides. A self-serve pre-filing check and a bulk version for HR are the gaps.",
+  "pitch": "\"PF Ready\" compares your Aadhaar, PAN, bank and EPFO details, flags every mismatch and shows how to fix it before you file.",
+  "features": [
+    [
+      "Record match check",
+      "Compares details across your documents."
+    ],
+    [
+      "Rejection decoder",
+      "Explains remarks in English and Hindi."
+    ],
+    [
+      "Fix-it checklist",
+      "Shows each step and who must act."
+    ],
+    [
+      "Employer emails",
+      "Drafts requests and reminders."
+    ],
+    [
+      "HR leaver mode",
+      "Checks many records from a CSV file."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app, database, tests and deployment."
+    ],
+    [
+      "Claude API in the product",
+      "Reads ID and passbook images and explains mismatches."
+    ],
+    [
+      "Skills",
+      "Holds the EPF rules in one checked file."
+    ],
+    [
+      "Artifacts",
+      "Prototypes the readiness report."
+    ],
+    [
+      "Scheduled tasks",
+      "Sends reminders and re-checks status."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning",
+      "Collect 25 real rejection remarks with anonymised details."
+    ],
+    [
+      "Saturday late morning",
+      "Write the EPF rules skill."
+    ],
+    [
+      "Saturday afternoon",
+      "Extract fields from screenshots and mask IDs."
+    ],
+    [
+      "Saturday evening",
+      "Build the comparison check and test it."
+    ],
+    [
+      "Sunday morning",
+      "Add the remark decoder and checklist."
+    ],
+    [
+      "Sunday afternoon",
+      "Add employer email drafts and reminders."
+    ],
+    [
+      "Sunday evening",
+      "Add HR mode, deploy and share with 3 payroll managers."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"PF Ready\". Users upload Aadhaar, PAN, bank proof and EPFO profile screenshots. Use the Claude API to extract name, date of birth, gender, UAN and employment dates. Mask IDs to the last 4 digits and never store full Aadhaar. Compare fields, list each mismatch with severity, fix and who must act, explain rejection remarks, draft employer emails and add an HR CSV mode. Keep rules in one versioned file, include 10 test cases and a guidance-only disclaimer.",
+  "pricing": [
+    "Free single check.",
+    "Rs 299 per person for a full fix plan and follow-ups.",
+    "Rs 49 per leaver a month for HR teams."
+  ],
+  "risk": "People may only seek help after a rejection, and EPFO systems may improve.",
+  "test": "Run the service by hand for 20 people over three weeks. A fair bar is 12 settling on the next attempt and 5 saying they would pay.",
+  "caution": "Identity and bank data need consent, masking and careful storage. Never log in with a user's EPFO password. This is guidance, not official advice.",
+  "sources": [
+    [
+      "Business Today: PF claim rejections",
+      "https://www.businesstoday.in/personal-finance/news/story/epfos-instant-pf-withdrawal-promise-has-a-catch-one-in-five-claims-still-gets-rejected-541466-2026-07-07"
+    ],
+    [
+      "Factly: EPFO rejection rate",
+      "https://factly.in/epfo-claim-rejection-rate-at-26-in-2023-24"
+    ]
+  ]
+}

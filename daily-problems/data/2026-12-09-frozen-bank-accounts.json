@@ -1,0 +1,119 @@
+{
+  "slug": "2026-12-09-frozen-bank-accounts",
+  "date": "2026-12-09",
+  "short": "Frozen bank accounts",
+  "title": "Why do innocent shopkeepers in India get their bank accounts frozen over cyber-fraud money they never knew about?",
+  "industry": "Banking & Small Business",
+  "score": 78,
+  "summary": "A single tainted payment can freeze a trader's whole account. Here is \"UnfreezeDesk\", which explains the freeze and drafts the follow-ups.",
+  "who": "Shopkeepers, small traders, freelancers and small firms that receive UPI or bank payments later linked to a cybercrime complaint.",
+  "facts": [
+    "Police agencies can freeze all linked accounts, including innocent recipients; one unit had helped restore 218 accounts by March 2026 ([Telangana Today](https://telanganatoday.com/cyberabad-cybercrime-police-help-restore-218-frozen-bank-accounts-linked-to-fraud-transactions)).",
+    "The fraud reporting system acted on 32.80 lakh complaints by 30 June 2026 ([The Week](https://www.theweek.in/news/biz-tech/2026/09/25/bank-account-freeze-over-upi-cyber-fraud-what-are-your-rights.html)).",
+    "Over Rs 1,600 crore was reported stuck in frozen accounts in August 2025 ([Gujarat Samachar](https://english.gujaratsamachar.com/news/national/cybercrime-in-india-rs-1600-crore-frozen-in-bank-accounts-as-victims-allege-bribery-delays)).",
+    "A January 2026 Home Ministry procedure limits the lien to the disputed sum and sets response timelines ([LiveLaw](https://www.livelaw.in/articles/cfcfrms-reading-mha-new-account-freeze-sop-537503))."
+  ],
+  "players": "Lawyers, legal blogs and police release camps help today. We found no self-serve tool that decodes the freeze and drafts and tracks the grievance.",
+  "pitch": "\"UnfreezeDesk\" reads your bank's freeze message, shows which rule applies, and drafts and tracks each letter until release.",
+  "features": [
+    [
+      "Freeze decoder",
+      "Explains what the notice means."
+    ],
+    [
+      "Evidence pack",
+      "Gathers invoice, KYC and timeline."
+    ],
+    [
+      "Grievance drafter",
+      "Quotes the 2026 procedure."
+    ],
+    [
+      "Deadline tracker",
+      "Follows the 7, 15 and 90 day points."
+    ],
+    [
+      "Prevention check",
+      "Flags risky incoming payment patterns."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the app."
+    ],
+    [
+      "Claude API in the product",
+      "Reads notices and drafts letters in English or Hindi."
+    ],
+    [
+      "Skills",
+      "Holds the freeze procedure."
+    ],
+    [
+      "Connectors (MCP)",
+      "Gmail access with consent."
+    ],
+    [
+      "Scheduled tasks",
+      "Daily follow-ups."
+    ]
+  ],
+  "plan": [
+    [
+      "Step 1",
+      "Collect 20 anonymised freeze cases."
+    ],
+    [
+      "Step 2",
+      "Write the rules skill and test it on lawyer-checked cases."
+    ],
+    [
+      "Step 3",
+      "Prototype the decoder and timeline."
+    ],
+    [
+      "Step 4",
+      "Build the app with secure upload."
+    ],
+    [
+      "Step 5",
+      "Add statement reading and the evidence file."
+    ],
+    [
+      "Step 6",
+      "Add deadlines and escalations."
+    ],
+    [
+      "Step 7",
+      "Test all 20 cases."
+    ],
+    [
+      "Step 8",
+      "Launch through 5 CAs and 2 traders' associations."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres app called \"UnfreezeDesk\". The user uploads a freeze message and bank statement. Use the Claude API to extract the disputed amount, police station, complaint number and dates. Load the procedure from /skills/cyber-freeze-procedure.md and never invent law. Build an evidence pack, draft grievance letters in English or Hindi, track deadlines, encrypt uploads and show a not-legal-advice notice. Propose the schema first.",
+  "pricing": [
+    "Free decoder.",
+    "Rs 999 per case.",
+    "Rs 4,999 a month for CAs and lawyers."
+  ],
+  "risk": "Release may depend on the officer's willingness more than on paperwork.",
+  "test": "Run the service by hand for 10 frozen accounts over six weeks. A fair bar is 5 getting a reply or partial release faster than expected.",
+  "caution": "This is process support, not legal advice. Never advise returning disputed money without legal guidance. Protect statements and KYC data.",
+  "sources": [
+    [
+      "The Week: account freeze rights",
+      "https://www.theweek.in/news/biz-tech/2026/09/25/bank-account-freeze-over-upi-cyber-fraud-what-are-your-rights.html"
+    ],
+    [
+      "LiveLaw: freeze procedure",
+      "https://www.livelaw.in/articles/cfcfrms-reading-mha-new-account-freeze-sop-537503"
+    ],
+    [
+      "Telangana Today: restored accounts",
+      "https://telanganatoday.com/cyberabad-cybercrime-police-help-restore-218-frozen-bank-accounts-linked-to-fraud-transactions"
+    ]
+  ]
+}

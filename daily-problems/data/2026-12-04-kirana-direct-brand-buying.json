@@ -1,0 +1,124 @@
+{
+  "slug": "2026-12-04-kirana-direct-brand-buying",
+  "date": "2026-12-04",
+  "short": "Kirana direct buying",
+  "title": "Why are small retailers forced into distributor margins without direct brand access?",
+  "industry": "B2B Services",
+  "score": 68.5,
+  "summary": "Most kirana shops buy branded goods through layers of middlemen. Here is \"DukaanDirect\", a way for nearby shops to pool orders and buy as one customer.",
+  "who": "Owners of kirana and small general stores who buy through super stockists, distributors and wholesalers, so they have little say on price, credit or brands. New and regional brands find these shops slow and expensive to reach.",
+  "facts": [
+    "India has over 1.4 crore kirana stores, and general trade contributes nearly 75-80% of FMCG sales ([The Tribune](https://www.tribuneindia.com/news/business/india-prepares-for-digidukaan-expansion-to-digitise-1-4-crore-kirana-stores/)).",
+    "Goods usually move from manufacturer to super stockist to distributor to retailer, with roughly 4 lakh distributors in the chain ([Kotak Neo](https://www.kotakneo.com/investing-guide/insights/fmcg-distributor-disruption-quick-commerce/)).",
+    "One industry breakdown of a Rs 100 MRP product shows the retailer buying at Rs 85 and the distributor at Rs 76 ([Kirana Club](https://kirana.club/resources/fmcg-distributor-kirana-margins)).",
+    "Distributors are squeezed too and are asking brands for a margin revision ([Business Today](https://businesstoday.in/india/story/give-us-margin-support-or-risk-rural-stockouts-distributors-warn-indias-fmcg-giants-535639-2026-06-08)).",
+    "A B2B ordering platform reports engaging over 90% of shops in targeted micro-markets, in a study co-authored with that platform ([Redseer](https://redseer.com/articles/the-role-of-digital-b2b-in-streamlining-indias-retail-supply-chain/))."
+  ],
+  "players": "Udaan, Jumbotail and Flipkart Wholesale sell to shops directly, and the DPIIT and ONDC DigiDukaan programme is onboarding retailers. Few help a cluster of small shops pool demand and negotiate as one buyer.",
+  "pitch": "\"DukaanDirect\" lets 20-50 nearby kirana shops pool weekly orders on WhatsApp and buy directly from brands at better prices and terms.",
+  "features": [
+    [
+      "WhatsApp ordering",
+      "A voice note, shelf photo or typed list becomes a structured order."
+    ],
+    [
+      "Cluster pooling",
+      "Combines nearby shops' orders to meet a brand's minimum order."
+    ],
+    [
+      "Price comparison",
+      "Shows the current distributor price beside the pooled price."
+    ],
+    [
+      "Brand outreach",
+      "Drafts offers to brands with pooled volumes and terms."
+    ],
+    [
+      "Delivery and payment split",
+      "Turns one bulk delivery into per-shop drop lists and UPI links."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the bot, ordering database, pooling logic and dashboard."
+    ],
+    [
+      "Claude API in the product",
+      "Turns voice notes, photos and Hinglish messages into item-level orders."
+    ],
+    [
+      "Skills",
+      "A kirana catalogue skill holds item names, pack sizes and local aliases."
+    ],
+    [
+      "Connectors (MCP)",
+      "Google Sheets for the price book and Gmail for supplier outreach."
+    ],
+    [
+      "Scheduled tasks",
+      "A weekly run closes orders and totals the pool."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning",
+      "Sign up 15 shops in one neighbourhood and collect two weeks of bills."
+    ],
+    [
+      "Saturday midday",
+      "Build the item catalogue from those bills."
+    ],
+    [
+      "Saturday afternoon",
+      "Build a WhatsApp bot that turns messages into orders."
+    ],
+    [
+      "Saturday evening",
+      "Pool orders and check supplier minimum quantities."
+    ],
+    [
+      "Sunday morning",
+      "Generate purchase orders and brand emails."
+    ],
+    [
+      "Sunday midday",
+      "Add per-shop drop lists and UPI links."
+    ],
+    [
+      "Sunday afternoon",
+      "Build the savings dashboard."
+    ],
+    [
+      "Sunday evening",
+      "Run one real pooled order with two regional brands."
+    ]
+  ],
+  "prompt": "Build a Python FastAPI + Postgres app called \"DukaanDirect\" for kirana shop clusters in India. Convert WhatsApp messages into JSON orders (shop_id, sku_id, quantity, notes) using the Claude API and a catalogue with local aliases. Each week pool orders by cluster and item, compare with supplier minimum order quantity and price, then generate purchase orders, per-shop drop lists and UPI payment links. Add a per-shop savings dashboard, seed data for 15 shops and 40 items, and tests for pooling and splitting.",
+  "pricing": [
+    "Free for shops to place orders.",
+    "1-2% fee on pooled order value.",
+    "Rs 1,999 a month for brands to list offers to active clusters."
+  ],
+  "risk": "Brands may refuse to sell to small shop clusters because it upsets distributors, who also give shops credit and daily delivery.",
+  "test": "Approach 10 regional brands with a pooled order from 15 real shops, gathered by hand. A fair bar is 3 brands agreeing to supply below the current distributor price.",
+  "caution": "Pooled buying must handle GST invoicing correctly for each shop, and some brand-distributor agreements restrict territories.",
+  "sources": [
+    [
+      "The Tribune: DigiDukaan",
+      "https://www.tribuneindia.com/news/business/india-prepares-for-digidukaan-expansion-to-digitise-1-4-crore-kirana-stores/"
+    ],
+    [
+      "Kirana Club: distributor and kirana margins",
+      "https://kirana.club/resources/fmcg-distributor-kirana-margins"
+    ],
+    [
+      "Kotak Neo: FMCG distributors",
+      "https://www.kotakneo.com/investing-guide/insights/fmcg-distributor-disruption-quick-commerce/"
+    ],
+    [
+      "Razorpay Fix My Itch",
+      "https://razorpay.com/m/fix-my-itch/"
+    ]
+  ]
+}
