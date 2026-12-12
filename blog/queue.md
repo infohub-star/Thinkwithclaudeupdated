@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: 1 in 9 AI Search Answers Isn't Backed by Its Own Source
-  Notes: Viral angle. Based on the study finding 11% of factual claims in Google AI Overviews lacked support from cited sources (reported by MarketingProfs, Nov 2026). Verify and cite it. Show how to check AI answers.
 - Topic: Your AI Chats Aren't as Private as You Think
   Notes: Viral angle. Recent changes to chat retention (e.g. Gemini history-off chats kept about two months) and a reported breach exposing stored AI chat data. Verify each fact. Practical privacy checklist for work.
 - Topic: Ads Are Coming to Your AI Chatbot. Here's What Changes.
@@ -36,6 +34,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-12: Are Google AI Overviews Accurate? How to Check AI Answers - https://www.thinkwithclaude.com/blog/check-ai-search-answers-sources/
 - 2026-11-29: AI Meeting Assistants: Should You Let AI Join Your Calls? - https://www.thinkwithclaude.com/blog/ai-meeting-assistant-should-you-allow/
 - 2026-11-20: How to Keep AI Content On-Brand: A Practical Guide - https://www.thinkwithclaude.com/blog/keep-ai-content-on-brand/
 - 2026-11-16: How to Summarize YouTube Videos with AI (and Check It) - https://www.thinkwithclaude.com/blog/summarize-youtube-videos-with-ai/
