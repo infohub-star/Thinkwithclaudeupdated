@@ -1,0 +1,62 @@
+{
+  "slug": "2026-12-13-micro-sme-invoice-management",
+  "date": "2026-12-13",
+  "short": "Micro-SME invoice management",
+  "title": "Why do micro-SMEs waste 10+ hours weekly on invoice management?",
+  "industry": "B2B Services",
+  "score": 67.5,
+  "summary": "Small business owners still type invoices, log supplier bills and chase payments by hand every week. Here's \"Invoice Desk\", a WhatsApp-first invoicing assistant one person could build with Claude in a weekend.",
+  "who": "Owners of micro and small businesses (MSMEs): traders, job-workers, agencies and service firms with no full-time accountant. The owner or one office person creates sales invoices, enters purchase bills from photos and PDFs, matches payments and sends reminders, usually in spreadsheets, a billing app and WhatsApp at the same time.",
+  "facts": [
+    "**The weekly load is real, even before chasing.** A Tide press release says a small business generates about 100 invoices a month and spends 2 to 2.5 hours a week creating invoices and managing expenses on spreadsheets, plus another 1.5 hours chasing pending invoices. Tide's own 2023 survey found 50% of SMEs call bookkeeping and invoicing a challenge; no sample size is given ([Business Standard, Oct 2024](https://business-standard.com/content/press-releases-ani/smes-save-an-average-of-10-12-hours-a-month-with-tide-s-invoicing-feature-124102401305_1.html)).",
+    "**Incoming bills hurt more than GST.** In an analysis of more than 2,400 product demos between January and July 2026, AI Accountant found 69.6% of businesses named bill and accounts payable processing as their main accounting pain, against 8.1% for GST reconciliation. This is vendor demo data, not a survey ([CXOtoday, Aug 2026](https://cxotoday.com/media-coverage/analysis-of-over-2400-businesses-shows-invoice-processing-remains-a-bigger-challenge-than-gst-reconciliation-as-founders-increasingly-seek-finance-automation/)).",
+    "**Compliance deadlines are tightening.** From 1 April 2025, businesses with turnover of Rs 10 crore or more must upload GST e-invoices within 30 days, or the invoice is rejected ([Entrepreneur India](https://india.entrepreneur.com/news-and-trends/stricter-gst-e-invoicing-rules-businesses-beyond-inr-10/489361)). Missed invoices stop the buyer from claiming input tax credit, and the SME Chamber of India said the rule could affect 3.5 crore SMEs ([BizzBuzz](https://www.bizzbuzz.news/eco-buzz/new-norm-on-e-invoices-will-hit-smes-1357049)).",
+    "**More small firms are being pulled in.** As of a December 2025 update, e-invoicing applies above Rs 5 crore turnover, and a cut to Rs 2 crore was proposed but not yet implemented ([Tally](https://tallysolutions.com/gst/e-invoicing-limit-india/)). Check the current limit before you build."
+  ],
+  "players": "Billing apps such as Vyapar, myBillBook, Zoho Invoice, Swipe and Tally make invoices easier to create ([Capterra comparison](https://www.capterra.com/compare/163114-180579/Zoho-Invoice-vs-Vyapar)). Tide bundles invoicing with a business account, and AI Accountant targets bill processing for firms with accountants. The gap is the owner who receives bills on WhatsApp and paper and does not want to learn another app.",
+  "pitch": "\"Invoice Desk\" lets a small business owner forward a bill photo or type \"invoice Sharma Traders 40 boxes\" on WhatsApp, and it creates the GST invoice, logs the purchase and chases the payment.",
+  "features": [
+    ["Chat-to-invoice", "Type or speak an order in English or Hindi; it fills a GST invoice from your customer and item list and returns a PDF to approve."],
+    ["Bill capture", "Forward a photo or PDF of a supplier bill; it extracts GSTIN, amounts and tax lines, flags missing fields and adds it to the purchase register."],
+    ["Payment matching", "Upload a bank statement; it matches credits to open invoices and lists what is still unpaid."],
+    ["Polite reminders", "Drafts reminder messages in three tones on a schedule you set; nothing is sent until you tap approve."],
+    ["Accountant export", "A month-end export in a format your CA or Tally can import, with every line linked to its source document."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the backend, WhatsApp webhook, database, tests and deployment."],
+    ["Claude API in the product", "Reads bill photos and PDFs into structured JSON, turns chat orders into invoice lines, and drafts reminders."],
+    ["Skills", "An \"indian-gst-invoice\" skill holds the mandatory invoice fields, tax rules and reminder tone guide, so every output follows one checked source."],
+    ["Artifacts", "A clickable demo of the chat flow and a time-saved calculator to show owners before the app exists."],
+    ["Connectors (MCP)", "Google Drive and Gmail during pilots to pull bills and statements; Vercel to deploy."],
+    ["Scheduled tasks", "A daily overdue sweep that queues reminders, and a monthly check on e-invoicing threshold changes."]
+  ],
+  "plan": [
+    ["Saturday morning: rules and test set", "Collect 30 real supplier bills and 10 sales orders from two businesses. Write the GST invoice skill and have a CA check it. Hand-label the expected fields."],
+    ["Saturday midday: prototype", "Ask Claude for an artifact that mocks the WhatsApp flow and the time-saved calculator. Show it to three owners."],
+    ["Saturday afternoon: bill capture", "Use the starter prompt in Claude Code to build upload, extraction and the purchase register. Run the test set and fix misses."],
+    ["Saturday evening: invoicing", "Add chat-to-invoice with a customer and item master, GST calculation in plain code, and PDF output."],
+    ["Sunday morning: payments", "Add bank statement upload, invoice matching and the reminder drafter with approval."],
+    ["Sunday afternoon: ship", "Connect a WhatsApp Business API sandbox, add login, deploy to Vercel and add the accountant export."],
+    ["Sunday evening: pilot", "Onboard five businesses through one CA. Set a scheduled task to log time saved and extraction errors each week."]
+  ],
+  "prompt": "Build a Next.js + TypeScript + Postgres app called \"Invoice Desk\" for Indian micro and small businesses.\n\nInputs: WhatsApp messages (text, photo, PDF) via a webhook, plus a web dashboard.\n1. Bill capture: Claude API reads a supplier bill image/PDF and returns JSON\n   (supplier_name, gstin, invoice_no, date, line_items, taxable_value, cgst, sgst, igst, total, confidence).\n   Validate GSTIN format and recompute tax totals in code. Flag mismatches; never silently fix them.\n2. Chat-to-invoice: parse \"invoice <customer> <qty> <item>\" in English or Hindi against the customer and item master,\n   compute GST in deterministic code, render a PDF with all mandatory fields from /rules/gst-invoice.md, and ask for approval.\n3. Payments: import a bank statement CSV, match credits to open invoices by amount, date and name, list unmatched items.\n4. Reminders: draft firm/neutral/soft messages; never send without the owner's approval.\n5. Export a monthly CSV of sales and purchases that a CA can import.\n\nRules: all tax and money maths is unit-tested code, never model output. Keep every source file linked to its record.\nStart by proposing the schema and file structure, then build bill capture first with a test script over /fixtures.",
+  "pricing": [
+    "Not validated.",
+    "Free: 20 bills and 20 invoices a month.",
+    "Rs 499 a month: unlimited invoices and bills, payment matching and reminders.",
+    "Rs 1,499 a month per CA firm: dashboard across client businesses."
+  ],
+  "risk": "That owners will trust an assistant with their invoices and change a habit built on a billing app, a notebook and WhatsApp. Extraction errors on GST amounts would destroy that trust fast.",
+  "test": "Before building the full product, run a manual concierge version for 10 businesses for two weeks: they forward bills on WhatsApp and you process them with Claude and the prompt above. Track hours saved and errors. A reasonable bar: at least 6 of 10 keep forwarding in week two and at least 3 say they would pay Rs 499.",
+  "caution": "GST invoice content, e-invoicing thresholds and reporting windows change by notification. Have a CA review the rules file, keep the owner as the approver of every invoice, and store financial documents securely.",
+  "sources": [
+    ["Razorpay Fix My Itch", "https://razorpay.com/m/fix-my-itch/"],
+    ["Business Standard: Tide invoicing press release", "https://business-standard.com/content/press-releases-ani/smes-save-an-average-of-10-12-hours-a-month-with-tide-s-invoicing-feature-124102401305_1.html"],
+    ["CXOtoday: AI Accountant analysis of 2,400 businesses", "https://cxotoday.com/media-coverage/analysis-of-over-2400-businesses-shows-invoice-processing-remains-a-bigger-challenge-than-gst-reconciliation-as-founders-increasingly-seek-finance-automation/"],
+    ["Entrepreneur India: Stricter GST e-invoicing rules", "https://india.entrepreneur.com/news-and-trends/stricter-gst-e-invoicing-rules-businesses-beyond-inr-10/489361"],
+    ["BizzBuzz: New norm on e-invoices will hit SMEs", "https://www.bizzbuzz.news/eco-buzz/new-norm-on-e-invoices-will-hit-smes-1357049"],
+    ["Tally: E-invoicing limit in India", "https://tallysolutions.com/gst/e-invoicing-limit-india/"],
+    ["Capterra: Zoho Invoice vs Vyapar", "https://www.capterra.com/compare/163114-180579/Zoho-Invoice-vs-Vyapar"]
+  ],
+  "take": "In my trainings, owners rarely complain about creating invoices; they complain about the pile of supplier bills on WhatsApp and the awkward reminder calls. That is where I would start the build: bill capture first, with a strict rule that every rupee is calculated in code and every message waits for the owner's approval."
+}
