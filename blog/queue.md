@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: Your AI Chats Aren't as Private as You Think
-  Notes: Viral angle. Recent changes to chat retention (e.g. Gemini history-off chats kept about two months) and a reported breach exposing stored AI chat data. Verify each fact. Practical privacy checklist for work.
 - Topic: Ads Are Coming to Your AI Chatbot. Here's What Changes.
   Notes: Viral angle. Ads appearing in ChatGPT and Google AI Mode (Nov 2026). Verify. What it means for users and for marketers.
 - Topic: The New AI Job That Didn't Exist Last Year
@@ -34,6 +32,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-13: Are AI Chats Private? A Work Privacy Checklist for India - https://www.thinkwithclaude.com/blog/are-ai-chats-private-work-checklist/
 - 2026-12-12: Are Google AI Overviews Accurate? How to Check AI Answers - https://www.thinkwithclaude.com/blog/check-ai-search-answers-sources/
 - 2026-11-29: AI Meeting Assistants: Should You Let AI Join Your Calls? - https://www.thinkwithclaude.com/blog/ai-meeting-assistant-should-you-allow/
 - 2026-11-20: How to Keep AI Content On-Brand: A Practical Guide - https://www.thinkwithclaude.com/blog/keep-ai-content-on-brand/
