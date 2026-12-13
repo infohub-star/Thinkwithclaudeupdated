@@ -29,7 +29,7 @@ jobs:
       - name: Write and build today's article
         id: write
         env:
-          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.THINKWITHCLAUDE }}
         run: python3 blog/auto_publish.py
 
       - name: Commit and push
