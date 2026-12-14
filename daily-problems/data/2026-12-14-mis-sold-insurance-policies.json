@@ -1,0 +1,56 @@
+{
+  "slug": "2026-12-14-mis-sold-insurance-policies",
+  "date": "2026-12-14",
+  "short": "Mis-sold insurance policies",
+  "title": "Why do Indians keep getting sold insurance policies they did not need, and only find out when it is too late to exit cheaply?",
+  "industry": "Insurance / Personal Finance",
+  "score": 74,
+  "summary": "Bank customers sign endowment and ULIP policies pitched as fixed deposits, then discover the lock-in and surrender loss years later. Here's \"Policy Check\", an assistant that reads a policy inside the free-look window and says plainly what you bought.",
+  "who": "Salaried employees, senior citizens and small business owners who buy life insurance through a bank relationship manager or agent, often as an \"investment\" or alongside a loan. Most notice the problem only at the first renewal or when they need the money, after the free-look window has closed.",
+  "facts": [
+    "**Where this came from:** recurring complaints on Indian personal-finance forums such as r/IndiaInvestments and its [community wiki on mis-selling](https://indiainvestments.gitbook.io/start-here/eli5-series/mis-selling-of-insurance-products), plus regulator data reported in [Business Standard](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html) and [Business Today](https://www.businesstoday.in/personal-finance/insurance/story/insurance-complaints-surge-as-mis-selling-commission-driven-sales-take-centerstage-report-495555-2025-09-25).",
+    "**Mis-selling complaints are rising.** Unfair business practice grievances against life insurers rose 14.3% to 26,667 in FY25, even as total life grievances stayed roughly flat at about 1.2 lakh ([Business Standard](https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html)).",
+    "**Banks are the main sales channel.** Banks contributed more than 49% of private life insurers' individual new business premium in FY25, and mis-selling's share of life complaints rose to 22.14% ([Insurance Business](https://www.insurancebusinessmag.com/asia/news/breaking-news/irdai-sees-misselling-complaints-rise-amid-stable-grievances-561149.aspx)).",
+    "**Sales pressure is reported, not imagined.** A 1 Finance survey across 20 banks found 57% of relationship managers said they were told to sell products regardless of suitability ([Business Today](https://www.businesstoday.in/personal-finance/insurance/story/insurance-complaints-surge-as-mis-selling-commission-driven-sales-take-centerstage-report-495555-2025-09-25)).",
+    "**Exiting late is expensive.** The same report notes early surrender can return as little as 30% of premiums in the second year, and only 51% of policies survive to the 61st month ([Business Today](https://www.businesstoday.in/personal-finance/insurance/story/insurance-complaints-surge-as-mis-selling-commission-driven-sales-take-centerstage-report-495555-2025-09-25))."
+  ],
+  "players": "IRDAI's Bima Bharosa portal and the insurance ombudsman handle complaints after the fact. Insurance Samadhan helps people pursue grievances, and fee-only advisers such as 1 Finance and advisory firms like Ditto review policies one person at a time. We did not find a simple consumer tool focused on the free-look window, the moment when cancelling is still cheap.",
+  "pitch": "\"Policy Check\" reads your new policy document and benefit illustration, tells you in plain language what you actually bought, what it really returns and what exit costs, and drafts a free-look cancellation letter if it does not fit.",
+  "features": [
+    ["Policy reader", "Upload the policy bond, benefit illustration or customer information sheet; it extracts product type, premium term, lock-in, guaranteed vs non-guaranteed benefits and surrender schedule, with page references."],
+    ["Real return", "Computes the effective annual return from the illustration's cash flows and compares it to a term plan plus a simple deposit or index fund."],
+    ["Free-look countdown", "Reads the delivery date and shows how many days remain to cancel, with a reminder before the window closes."],
+    ["Promise vs paper", "The buyer types what the salesperson said (\"FD with insurance\", \"pay 5 years only\"); it checks each claim against the document."],
+    ["Letters and escalation", "Drafts a free-look cancellation request, a grievance letter to the insurer, and a Bima Bharosa complaint summary when needed."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the upload flow, PDF parsing pipeline, return calculator, reminders and tests."],
+    ["Claude API in the product", "Reads policy PDFs and scanned pages into structured fields, explains them in English or Hindi, and drafts letters."],
+    ["Skills", "A \"life policy review\" skill holding product-type checklists, free-look rules and the letter templates, reviewed by an adviser."],
+    ["Artifacts", "Prototype the one-page policy report card as an artifact to test with real users before writing the app."],
+    ["Scheduled tasks", "Daily job that sends free-look deadline reminders and renewal-date nudges."]
+  ],
+  "plan": [
+    ["Saturday morning: test set", "Collect 20 real policy documents and benefit illustrations (redacted) from friends and forums. Hand-write the correct summary for each."],
+    ["Saturday midday: extraction", "Ask Claude Code for a Next.js app with PDF upload and a Claude API call that returns the fields as JSON. Compare against your hand summaries."],
+    ["Saturday afternoon: return calculator", "Build an IRR calculator from the illustration's premium and payout table, with unit tests on known cases."],
+    ["Saturday evening: report card", "Design the one-page plain-language report: what you bought, real return, exit cost, days left to cancel."],
+    ["Sunday morning: promise check and letters", "Add the salesperson-claims checker and the free-look and grievance letter drafts."],
+    ["Sunday midday: reminders", "Add email or WhatsApp reminders for the free-look deadline with a scheduled job."],
+    ["Sunday afternoon: review", "Have a SEBI-registered adviser or insurance professional review 10 outputs and the skill rules."],
+    ["Sunday evening: launch", "Share a free version with 30 people who bought a policy in the last month and track how many find a mismatch."]
+  ],
+  "prompt": "Build a Next.js + TypeScript app called \"Policy Check\" for Indian life insurance buyers.\n\n1. Upload: accept PDF or photos of a policy bond, benefit illustration and customer information sheet.\n2. Extraction: use the Claude API to return JSON with insurer, product name, product type (term, endowment, ULIP, money-back, annuity), premium amount and term, policy term, sum assured, guaranteed and non-guaranteed benefits, surrender value table, delivery date, with page references for each field.\n3. Calculator: compute effective annual return (IRR) from the premium and benefit tables; show it for guaranteed-only and illustrated scenarios. Add unit tests.\n4. Report card: one page in plain English (Hindi toggle) covering what this is, what it returns, what leaving costs each year, and days left in the free-look period.\n5. Claims check: user enters what the seller promised; compare each claim to the document and mark matches, mismatches and unclear.\n6. Letters: draft a free-look cancellation request and an insurer grievance letter, filled from the extracted fields.\nNever recommend a specific product. Show a clear note that this is information, not financial advice. Store documents encrypted and delete them after 30 days by default.",
+  "pricing": ["Not validated.", "Free: one policy report card.", "Rs 299 per policy for the full review with letters.", "Rs 4,999 a month for fee-only advisers and employee-benefit teams reviewing many policies."],
+  "risk": "That buyers will upload a policy within the free-look window, when the product is most useful, rather than months later when exit is already expensive.",
+  "test": "Run a two-week concierge test: post a free \"send me your new policy\" offer in personal-finance communities and an office group, review documents with Claude and the prompt above, and count how many arrive inside the free-look window. A reasonable bar: at least a third of uploads arrive in time.",
+  "caution": "Giving personalised investment advice may need SEBI registration and insurance advice may fall under IRDAI rules. Keep the product to explaining documents and drafting letters, show a no-advice disclaimer, and protect policy documents as sensitive personal data under the DPDP Act.",
+  "sources": [
+    ["Business Standard: mis-selling grievances against life insurers up 14% in FY25", "https://www.business-standard.com/finance/insurance/misselling-grievances-against-life-insurers-up-14-in-fy25-says-irdai-126010101087_1.html"],
+    ["Insurance Business: IRDAI sees mis-selling complaints rise", "https://www.insurancebusinessmag.com/asia/news/breaking-news/irdai-sees-misselling-complaints-rise-amid-stable-grievances-561149.aspx"],
+    ["Business Standard: review benefit illustration and premium table", "https://www.business-standard.com/finance/personal-finance/life-insurance-mis-selling-review-benefit-illustration-premium-table-126010800557_1.html"],
+    ["Business Today: insurance complaints surge as mis-selling takes centre stage", "https://www.businesstoday.in/personal-finance/insurance/story/insurance-complaints-surge-as-mis-selling-commission-driven-sales-take-centerstage-report-495555-2025-09-25"],
+    ["r/IndiaInvestments wiki: mis-selling of insurance products", "https://indiainvestments.gitbook.io/start-here/eli5-series/mis-selling-of-insurance-products"]
+  ],
+  "take": "In my trainings, the people most surprised by what they bought are often senior professionals who trusted their bank. The useful build is not another comparison site; it is a fast, plain reading of the document they already signed, while they can still cancel."
+}
