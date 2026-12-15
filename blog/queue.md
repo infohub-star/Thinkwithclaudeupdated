@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: Ads Are Coming to Your AI Chatbot. Here's What Changes.
-  Notes: Viral angle. Ads appearing in ChatGPT and Google AI Mode (Nov 2026). Verify. What it means for users and for marketers.
 - Topic: The New AI Job That Didn't Exist Last Year
   Notes: Viral angle. Employers creating AI-supervision roles. Verify with sources. What the role involves and how to prepare.
 - Topic: Recruiters Are Now Asking "How Do You Use AI?" Here's the Best Answer
@@ -32,6 +30,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-15: Ads in ChatGPT Are Here in India: What Changes for You - https://www.thinkwithclaude.com/blog/ads-in-chatgpt-india-what-changes/
 - 2026-12-13: Are AI Chats Private? A Work Privacy Checklist for India - https://www.thinkwithclaude.com/blog/are-ai-chats-private-work-checklist/
 - 2026-12-12: Are Google AI Overviews Accurate? How to Check AI Answers - https://www.thinkwithclaude.com/blog/check-ai-search-answers-sources/
 - 2026-11-29: AI Meeting Assistants: Should You Let AI Join Your Calls? - https://www.thinkwithclaude.com/blog/ai-meeting-assistant-should-you-allow/
