@@ -1,0 +1,153 @@
+{
+  "slug": "2026-12-16-supplier-stock-visibility",
+  "date": "2026-12-16",
+  "short": "Supplier stock visibility",
+  "title": "Why can't shops see real-time supplier stock levels?",
+  "industry": "B2B Services",
+  "score": 67.5,
+  "summary": "Small shops place orders without knowing what their distributor actually has. Here's a WhatsApp stock desk, \"Ask Stock\", that a small team could build with Claude in a weekend.",
+  "who": "Owners of kirana, hardware, electrical and stationery shops who order by phone, WhatsApp or through a visiting salesman, and learn that an item was out of stock only when the delivery arrives short. Distributors feel it too: their staff answer the same \"is it available?\" question all day, and their own stock count sits inside an accounting system the shop cannot see.",
+  "facts": [
+    "**Empty shelves send customers away.** Salesforce India says 44% of Indian shoppers switch retailers when a product isn't available, and 31% pick another brand, citing Statista ([Salesforce India, May 2026](https://www.salesforce.com/in/blog/retail-distribution-shortcuts-in-india/)). We did not check the underlying survey.",
+    "**Stock is still checked by phone.** One WhatsApp software vendor describes the usual general-trade routine as sales visits, orders on paper or spreadsheets, and stock visibility by phone call ([RichAutomate, 2026](https://richautomate.in/blog/whatsapp-b2b-fmcg-distribution-india-2026)). It sells a fix, so read it as an interested view.",
+    "**Orders leak on the way through.** EY-Parthenon India says ineffective order allocation can cause execution losses of up to 30%, leading to stockouts and lost sales, and that distributor networks often lack good data and system controls ([EY, January 2026](https://www.ey.com/en_in/insights/supply-chain/how-intelligent-order-management-strengthens-consumer-goods-supply-chains)). That is a consultancy's figure for consumer goods companies, not a measure of small shops.",
+    "**Market size signal.** Kotak Neo puts India at nearly 13 million kirana stores, served by roughly 400,000 distributors working on margins of 3% to 5% ([Kotak Neo, April 2026](https://www.kotakneo.com/investing-guide/insights/fmcg-distributor-disruption-quick-commerce/)).",
+    "**What we could not find.** We found no recent, independent figure for how many shop orders in India arrive short. An older startup profile put kirana stockouts at almost 30%, without naming its source ([Inc42, 2016](https://inc42.com/startups/stockin)). Treat it as dated."
+  ],
+  "players": "Pharmacy is ahead: [Retailio](https://apps.apple.com/in/app/retailio-retailer-b2b-pharma/id1245047831) lists real-time stock availability across distributors for chemists. Brand apps such as Unilever's Shikhar let shops order directly, and more than a million stores had adopted it by 2023 ([Consumer Goods Technology](https://consumergoods.com/unilever-tackles-indias-stock-outs-and-supply-chain-roadblocks-new-retail-partner-digital-platform)), but a brand app covers that brand's own range. [ONDC's DigiDukaan](https://ondc.org/pages/digidukaan.html) connects kiranas, distributors and brands, and reports 21,000+ active retailers across Delhi, Mumbai and Jaipur. [Pooraa](https://m.indiamart.com/pooraa-noida/tally-integration.html) sells Tally-linked customer catalogues with stock status, listed at Rs 70,000. The possible gap is a low-cost option for a single distributor outside pharmacy, where shops install nothing new. We have not confirmed how many distributors would pay for it.",
+  "pitch": "\"Ask Stock\" lets a shop owner ask a distributor for items on WhatsApp in everyday language and get an instant answer: available, running low or out of stock, with the closest substitute and the time the stock was last updated.",
+  "features": [
+    [
+      "Stock sync",
+      "Reads the distributor's stock from an Excel export or from Tally on a fixed schedule, and stamps every answer with the last update time."
+    ],
+    [
+      "Plain-language lookup",
+      "Understands messages such as \"2 box Parle 10 wala hai kya?\" in Hindi, English or a mix, and matches them to the right item in the distributor's list."
+    ],
+    [
+      "Availability bands",
+      "Shows available, low or out instead of exact quantities, so the distributor does not reveal its full stock position."
+    ],
+    [
+      "Substitutes and restock alerts",
+      "Offers the nearest in-stock pack or brand, and messages the shop when a missing item is back."
+    ],
+    [
+      "Order hold",
+      "Turns the chat into a draft order and holds the stock for a set time until the distributor's staff confirm it."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the stock sync, item matching, WhatsApp webhook, distributor dashboard, tests and deployment."
+    ],
+    [
+      "Claude API in the product",
+      "Reads the shop's message, picks out items, pack sizes and quantities as structured data, and writes the reply from database results only."
+    ],
+    [
+      "Skills",
+      "A \"distributor-catalogue\" skill holds local product names, pack-size rules and reply tone, so matching stays consistent."
+    ],
+    [
+      "Artifacts",
+      "A clickable chat demo to show distributors before any integration exists."
+    ],
+    [
+      "Connectors (MCP)",
+      "Google Drive to pick up the daily stock file during pilots, and a custom MCP connector to query stock."
+    ],
+    [
+      "Scheduled tasks",
+      "A morning report of items shops asked for that were out of stock, and an alert when the stock file is late."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning: real data",
+      "Get one friendly distributor's stock export and 100 real order messages, with names and numbers removed. Label the correct item for each message as a test set."
+    ],
+    [
+      "Saturday midday: demo",
+      "Ask Claude for an artifact that mimics the chat. Show it to the distributor and three of its shops."
+    ],
+    [
+      "Saturday afternoon: stock import",
+      "Use the starter prompt in Claude Code to build the Excel import, item table and availability bands."
+    ],
+    [
+      "Saturday evening: matching",
+      "Build the message reader and run it on the 100 labelled messages. Fix the misses, and make it ask a question when it is unsure."
+    ],
+    [
+      "Sunday morning: WhatsApp",
+      "Connect a test number on the WhatsApp Business Platform and return answers with the last update time."
+    ],
+    [
+      "Sunday afternoon: order hold",
+      "Add draft orders, timed holds and a simple screen where staff confirm or change them."
+    ],
+    [
+      "Sunday evening: pilot",
+      "Go live with one distributor and ten shops. Schedule the morning report of unmet requests."
+    ]
+  ],
+  "prompt": "Build a Next.js + TypeScript + Postgres app called \"Ask Stock\" for Indian distributors.\n\nFlow: distributor uploads a stock file (Excel/CSV) or a sync job sends it\n-> app stores item, brand, pack size, quantity, synced_at\n-> shop owner sends a WhatsApp message in Hindi, English or a mix\n-> Claude API returns JSON: [{raw_text, item_guess, pack_size, quantity, confidence}]\n-> code matches each guess to the item table and computes a band: available / low / out\n-> reply shows the band, the nearest in-stock substitute and \"stock updated at HH:MM\"\n-> shop replies YES -> draft order with a 2-hour hold -> staff confirm in the dashboard.\n\nRules:\n- Stock status comes only from the database. The model never states or guesses availability.\n- If confidence is low or two items match, ask one short question instead of guessing.\n- If the stock file is older than the distributor's set limit, say the stock is unconfirmed.\n- Never show exact quantities or another shop's orders or prices.\n- Holds and quantity arithmetic are plain code with unit tests, including two shops requesting the last box.\n- Only registered shop numbers get answers. Verify WhatsApp webhook signatures.\n\nStart by proposing the schema and file structure, then build the stock import.\nAdd a test script that runs matching over /fixtures/messages.json and reports accuracy.",
+  "pricing": [
+    "Free: one distributor, 20 shops, daily Excel upload.",
+    "Rs 1,499 a month: up to 200 shops, hourly sync and order holds.",
+    "Rs 3,999 a month: several warehouses, salesman view and unmet-demand reports.",
+    "Setup: a one-time fee for cleaning the item list, plus WhatsApp message charges at cost."
+  ],
+  "risk": "The distributor's recorded stock is accurate enough to promise to shops. If goods are entered into the system a day late, the app gives wrong answers quickly, and shops go back to calling.",
+  "test": "Before building, take one distributor's stock export at 10 am for five days and physically count 30 fast-moving items each time. A reasonable bar is at least 90% of items in the correct band. Also answer stock questions by hand on WhatsApp for ten shops that week, and see whether they order from the answers. If the records are unreliable, start with a tool that fixes stock entry.",
+  "caution": "Tally supports data exchange through XML, JSON and ODBC, some of it needing customisation ([Tally Help](https://help.tallysolutions.com/getting-started-with-tally-integrations/)), so budget time for each distributor's setup. Agree in writing what stock information may be shared and with whom, get consent before messaging shops, and check WhatsApp's current business and AI policies before launch.",
+  "sources": [
+    [
+      "Razorpay Fix My Itch",
+      "https://razorpay.com/m/fix-my-itch/"
+    ],
+    [
+      "Salesforce India: Retail distribution in India",
+      "https://www.salesforce.com/in/blog/retail-distribution-shortcuts-in-india/"
+    ],
+    [
+      "EY-Parthenon India: Intelligent order management",
+      "https://www.ey.com/en_in/insights/supply-chain/how-intelligent-order-management-strengthens-consumer-goods-supply-chains"
+    ],
+    [
+      "RichAutomate: WhatsApp for FMCG distribution",
+      "https://richautomate.in/blog/whatsapp-b2b-fmcg-distribution-india-2026"
+    ],
+    [
+      "Kotak Neo: The invisible industry between factory and your kirana",
+      "https://www.kotakneo.com/investing-guide/insights/fmcg-distributor-disruption-quick-commerce/"
+    ],
+    [
+      "Inc42: StockIn (2016)",
+      "https://inc42.com/startups/stockin"
+    ],
+    [
+      "Consumer Goods Technology: Unilever's Shikhar app",
+      "https://consumergoods.com/unilever-tackles-indias-stock-outs-and-supply-chain-roadblocks-new-retail-partner-digital-platform"
+    ],
+    [
+      "Retailio on the App Store",
+      "https://apps.apple.com/in/app/retailio-retailer-b2b-pharma/id1245047831"
+    ],
+    [
+      "ONDC: DigiDukaan",
+      "https://ondc.org/pages/digidukaan.html"
+    ],
+    [
+      "Pooraa: Tally integration listing",
+      "https://m.indiamart.com/pooraa-noida/tally-integration.html"
+    ],
+    [
+      "Tally Help: Getting started with integrations",
+      "https://help.tallysolutions.com/getting-started-with-tally-integrations/"
+    ]
+  ]
+}
