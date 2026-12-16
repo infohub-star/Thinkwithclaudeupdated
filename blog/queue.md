@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: The New AI Job That Didn't Exist Last Year
-  Notes: Viral angle. Employers creating AI-supervision roles. Verify with sources. What the role involves and how to prepare.
 - Topic: Recruiters Are Now Asking "How Do You Use AI?" Here's the Best Answer
   Notes: Viral angle. Employers increasingly ask candidates how they used AI (Business Today, Nov 2026). Give a simple answer framework with examples.
 - Topic: 97% of Indian Professionals Want AI Skills. Most Are Learning Them Wrong.
@@ -30,6 +28,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-16: "AI Agent Supervisor: The New AI Job Explained for India" - https://www.thinkwithclaude.com/blog/ai-agent-supervisor-new-job/
 - 2026-12-15: Ads in ChatGPT Are Here in India: What Changes for You - https://www.thinkwithclaude.com/blog/ads-in-chatgpt-india-what-changes/
 - 2026-12-13: Are AI Chats Private? A Work Privacy Checklist for India - https://www.thinkwithclaude.com/blog/are-ai-chats-private-work-checklist/
 - 2026-12-12: Are Google AI Overviews Accurate? How to Check AI Answers - https://www.thinkwithclaude.com/blog/check-ai-search-answers-sources/
