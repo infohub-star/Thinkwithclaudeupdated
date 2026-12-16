@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: Recruiters Are Now Asking "How Do You Use AI?" Here's the Best Answer
-  Notes: Viral angle. Employers increasingly ask candidates how they used AI (Business Today, Nov 2026). Give a simple answer framework with examples.
 - Topic: 97% of Indian Professionals Want AI Skills. Most Are Learning Them Wrong.
   Notes: Viral angle. Use the 97% figure from the survey reported by Business Today (3 Nov 2026); verify. Contrarian but fair: common learning mistakes and a better way.
 - Topic: AI Agent Searches Are Soaring. Here's What Agents Actually Do.
@@ -28,6 +26,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-17: "How Do You Use AI in Your Work? The Best Interview Answer" - https://www.thinkwithclaude.com/blog/how-you-use-ai-interview-answer/
 - 2026-12-16: "AI Agent Supervisor: The New AI Job Explained for India" - https://www.thinkwithclaude.com/blog/ai-agent-supervisor-new-job/
 - 2026-12-15: Ads in ChatGPT Are Here in India: What Changes for You - https://www.thinkwithclaude.com/blog/ads-in-chatgpt-india-what-changes/
 - 2026-12-13: Are AI Chats Private? A Work Privacy Checklist for India - https://www.thinkwithclaude.com/blog/are-ai-chats-private-work-checklist/
