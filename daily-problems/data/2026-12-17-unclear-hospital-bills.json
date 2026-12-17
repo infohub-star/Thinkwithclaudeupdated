@@ -1,0 +1,141 @@
+{
+  "slug": "2026-12-17-unclear-hospital-bills",
+  "date": "2026-12-17",
+  "short": "Unclear hospital bills",
+  "title": "Why do Indian families leave hospital with bills they cannot understand or check?",
+  "industry": "Healthcare",
+  "score": 78,
+  "summary": "In a 2026 survey, only 28% of recently hospitalised families said their bill listed every charge. Here's a bill tracker for use during the hospital stay, \"Clear Bill\", that a small team could build with Claude in a weekend.",
+  "who": "Families with someone admitted to a private hospital, especially those paying cash or sharing the cost with an insurer. One relative usually handles the billing desk while also looking after the patient. They see a growing total, a few broad headings and a discharge deadline, and have little time to ask what each charge is for.",
+  "facts": [
+    "**Few bills list everything.** In a LocalCircles survey reported in October 2026, 28% of 21,485 respondents with a family member hospitalised in the past 12 months said the bill listed every charge. Another 38% said many charges were clubbed together or shown only as a total or package ([Outlook Money](https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory)).",
+    "**A standard format exists, but it is voluntary.** The Bureau of Indian Standards released IS 19493:2025 about a year ago. It asks for the unit, quantity, unit price and total under heads such as room, procedures, pharmacy and consumables. It is not compulsory nationwide ([Outlook Money](https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory), [Deccan Herald](https://www.deccanherald.com/india/karnataka/bengaluru/bis-unveils-standardised-hospital-billing-to-curb-hidden-costs-improve-transparency-3838928)).",
+    "**People want it enforced.** In the same survey, 83% of 21,231 respondents said it is very critical for the government to make the standard mandatory ([Outlook Money](https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory)).",
+    "**State rules are moving, and contested.** Karnataka told hospitals to issue itemised medicine and device bills from 1 November 2026, including the hospital's own purchase price ([Medical Dialogues](https://medicaldialogues.in/news/industry/pharma/karnataka-mandates-landing-price-mrp-disclosure-on-medicine-medical-device-bills-from-november-1-181136)). On 30 October the state told the High Court it would not insist on the purchase price part until the next hearing ([ETV Bharat](https://www.etvbharat.com/en/state/karnataka-plans-measures-to-curb-excessive-hospital-billing-regulate-medicine-prices-enn26103103888)). We did not find a report of the final outcome.",
+    "**Where this came from:** news coverage, consumer surveys and a public complaint. Surveys in [2024](https://localcircles.com/a/press/page/world-health-day-survey) and [2026](https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory) both found large gaps in itemised billing, though they are not directly comparable and LocalCircles polls its own registered users. In one [public account](https://threadreaderapp.com/thread/2088204337650839928.html), a family questioned doctor fees with no named doctor, an evaluation they say never took place and diet charges after a three-day stay. That is one side of a dispute, and we have not verified it. The score on this page is our own estimate."
+  ],
+  "players": "This space already has early products. [BillOkay](https://billokay.com/) is the closest: it checks inpatient bills over WhatsApp against government rate lists and writes a dispute letter, for patients discharged within the last 90 days. [MediBill AI](https://play.google.com/store/apps/details?id=com.iratech.medibill&hl=en) scans bills for patients in Andhra Pradesh and Telangana and showed only 10+ downloads when we checked. Both focus on judging a finished bill. The possible gap is earlier: helping the family keep a clear record and ask questions during the stay, while the hospital staff who know the answers are still at hand.",
+  "pitch": "\"Clear Bill\" is a phone-based tracker that turns each day's hospital bill into a plain list, compares it with the written estimate, and drafts polite questions for the billing desk before discharge.",
+  "features": [
+    [
+      "Daily bill capture",
+      "The family photographs each interim bill. The app reads every line into date, item, quantity, unit price and total."
+    ],
+    [
+      "Estimate check",
+      "Compares the running total with the hospital's written estimate and shows which heading is driving the difference."
+    ],
+    [
+      "Missing detail finder",
+      "Marks lines that lack a quantity, unit price or description, using the national billing format as the checklist."
+    ],
+    [
+      "Repeat and arithmetic check",
+      "Finds possible duplicate lines, room days that do not match the admission dates, and totals that do not add up."
+    ],
+    [
+      "Question sheet",
+      "Drafts a short, respectful list of questions for the billing desk in English, Hindi or Kannada. It asks for clarification and never accuses."
+    ]
+  ],
+  "capabilities": [
+    [
+      "Claude Code",
+      "Builds the mobile web app, database, checks, tests and deployment."
+    ],
+    [
+      "Claude API in the product",
+      "Reads photographed bills into structured lines, groups similar items, explains billing terms in plain language and drafts the questions."
+    ],
+    [
+      "Skills",
+      "A \"hospital-bill-india\" skill holds the billing format checklist, the glossary and the tone guide, so every answer uses the same checked source."
+    ],
+    [
+      "Artifacts",
+      "A clickable sample bill review to show families and patient groups before the app exists."
+    ],
+    [
+      "Connectors (MCP)",
+      "Google Drive for a family's shared bill folder during the pilot, and Gmail to draft the question sheet for review."
+    ],
+    [
+      "Scheduled tasks",
+      "A daily reminder to collect the interim bill, and a weekly check for changes to central and state billing rules."
+    ]
+  ],
+  "plan": [
+    [
+      "Saturday morning: samples and checklist",
+      "Collect 15 hospital bills with permission and remove all personal details. Turn the national billing format into a checklist and type out the correct lines for each bill as a test set."
+    ],
+    [
+      "Saturday midday: prototype",
+      "Ask Claude for an artifact showing one bill before and after review. Show it to five people who handled a hospital bill this year."
+    ],
+    [
+      "Saturday afternoon: bill reader",
+      "Build photo upload and line extraction. Run it on the test set and fix the misses."
+    ],
+    [
+      "Saturday evening: checks",
+      "Add the arithmetic, duplicate, room-day and missing-detail checks as plain code with unit tests."
+    ],
+    [
+      "Sunday morning: estimate and questions",
+      "Add the comparison with the written estimate and the question sheet in three languages."
+    ],
+    [
+      "Sunday afternoon: privacy and release",
+      "Add consent, encryption and automatic deletion. Deploy with clear wording that the app does not judge treatment."
+    ],
+    [
+      "Sunday evening: pilot",
+      "Invite five families through a patient support group and set up the daily reminder."
+    ]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres web app called \"Clear Bill\" for families in India with someone in hospital.\n\nFlow: user enters admission date, room type and the hospital's written estimate\n-> user uploads photos or PDFs of interim bills\n-> Claude API extracts JSON lines\n(date, head, description, quantity, unit_price, total, page, exact_text, confidence)\n-> user confirms low-confidence lines -> app runs checks -> app shows total versus estimate by heading\n-> user picks the lines to ask about -> Claude drafts a polite question sheet in English, Hindi or Kannada.\n\nRules:\n- Keep the billing checklist in /rules/billing-format.md with a source and \"last checked\" date for each item. The model must not cite rules from outside that file.\n- All totals, comparisons, duplicate checks and room-day checks are deterministic code with unit tests, never model output.\n- Every flagged line shows the exact text and page. If a value is unreadable, say \"not readable\"; never guess.\n- Flags are questions, not findings. Never use the words fraud, overcharged or illegal.\n- Never comment on whether a test, medicine or procedure was needed. Never suggest delaying or refusing treatment, or leaving hospital.\n- Treat all uploads as sensitive health data: ask for consent, encrypt them, never log their contents, and delete them after 30 days or on request.\n\nStart by proposing the schema and file structure, then build upload and extraction first.\nAdd a script that runs extraction over /fixtures and compares it with the expected JSON.",
+  "pricing": [
+    "Free: one bill turned into a plain list, with missing details marked.",
+    "Rs 299 per hospital stay: daily tracking, estimate comparison and question sheets.",
+    "Rs 4,999 a month: a version for employers or insurance brokers who help staff through hospital stays.",
+    "Channel: patient support groups and company HR teams."
+  ],
+  "risk": "Families will photograph bills and ask questions during a stressful stay, and hospitals will give interim bills and answer. If families only look at the bill after discharge, the product loses its difference from existing bill checkers.",
+  "test": "Before building the app, support 10 families by hand over WhatsApp during planned admissions, using Claude to prepare the list and questions. Record how many get an interim bill, how many send the questions and how many receive a clear answer or a correction. A reasonable bar is that at least six send questions and at least four get a useful reply. If most come only after discharge, focus on that moment instead.",
+  "caution": "This is information, not medical or legal advice. An unclear line is not proof of wrongdoing, and the national format is voluntary. Hospital bills contain sensitive health data, so get a privacy lawyer to review consent, storage and the use of AI providers before launch. Billing questions should never delay care.",
+  "sources": [
+    [
+      "Outlook Money: hospital bills still lack itemised charges (October 2026)",
+      "https://www.outlookmoney.com/news/hospital-bills-still-lack-itemised-charges-83-per-cent-want-standard-made-mandatory"
+    ],
+    [
+      "Deccan Herald: standardised hospital billing format",
+      "https://www.deccanherald.com/india/karnataka/bengaluru/bis-unveils-standardised-hospital-billing-to-curb-hidden-costs-improve-transparency-3838928"
+    ],
+    [
+      "Medical Dialogues: Karnataka medicine and device billing circular",
+      "https://medicaldialogues.in/news/industry/pharma/karnataka-mandates-landing-price-mrp-disclosure-on-medicine-medical-device-bills-from-november-1-181136"
+    ],
+    [
+      "ETV Bharat: Karnataka hospital billing measures and High Court undertaking",
+      "https://www.etvbharat.com/en/state/karnataka-plans-measures-to-curb-excessive-hospital-billing-regulate-medicine-prices-enn26103103888"
+    ],
+    [
+      "LocalCircles: World Health Day survey 2024",
+      "https://localcircles.com/a/press/page/world-health-day-survey"
+    ],
+    [
+      "Thread Reader: one family's public account of a hospital bill",
+      "https://threadreaderapp.com/thread/2088204337650839928.html"
+    ],
+    [
+      "BillOkay: hospital bill checks",
+      "https://billokay.com/"
+    ],
+    [
+      "Google Play: MediBill AI",
+      "https://play.google.com/store/apps/details?id=com.iratech.medibill&hl=en"
+    ]
+  ]
+}
