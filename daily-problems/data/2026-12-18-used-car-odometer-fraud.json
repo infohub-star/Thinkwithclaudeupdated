@@ -1,0 +1,61 @@
+{
+  "slug": "2026-12-18-used-car-odometer-fraud",
+  "date": "2026-12-18",
+  "short": "Used car odometer fraud",
+  "title": "Why do used car buyers in India keep paying for cars whose odometers have been rolled back?",
+  "industry": "Automotive",
+  "score": 74,
+  "summary": "One large used car platform says 20% of the cars it inspects show signs of odometer tampering. Here's a pre-purchase checker, \"TrueKM\", that a small team could build with Claude in a weekend.",
+  "who": "First-time and budget buyers of used cars, especially those buying from a neighbour, a small local dealer or an online listing rather than a certified platform. They usually judge the car by the kilometres on the dashboard, a short test drive and a few papers, and they rarely know how to read a service record.",
+  "facts": [
+    "**Where this came from:** Repeated buyer complaints and how-to threads on the [Team-BHP forum](https://www.team-bhp.com/forum/technical-stuff/132122-how-detect-odometer-fraud-4.html), consumer guides on [DriveSpark](https://www.drivespark.com/how-to/odometer-tampering-in-used-cars-how-to-spot-digital-fraud-and-protect-your-money-2026-011-86475.html) and [Shriram Finance](https://www.shriramfinance.in/articles/used-car-loan/2026/how-to-detect-and-prevent-odometer-fraud), and inspection data published by CARS24.",
+    "**One in five inspected cars shows signs of tampering.** CARS24 says 20% of the used cars inspected in its data show signs of odometer tampering, and that the rate among cars nobody inspects is likely higher ([CARS24, April 2026](https://www.cars24.com/article/odometer-tampering-how-20-of-used-cars-are-misrepresented)).",
+    "**The market is large and growing.** India's used car market reached 5.9 million units in FY25 and is projected to reach 9.5 million units by 2030, according to the Indian Blue Book report ([IBEF](https://www.ibef.org/news/india-s-used-car-market-hits-5-9-million-units-as-suvs-premium-models-fuel-growth)).",
+    "**Buyers lean towards trusted sellers.** The same report says 70% of customers prefer organised dealers, which shows how much trust matters in this purchase ([IBEF](https://www.ibef.org/news/india-s-used-car-market-hits-5-9-million-units-as-suvs-premium-models-fuel-growth)).",
+    "**Digital odometers do not solve it.** Consumer guides note that digital readings can also be altered, so buyers are told to cross-check service records rather than trust the dashboard ([DriveSpark](https://www.drivespark.com/how-to/odometer-tampering-in-used-cars-how-to-spot-digital-fraud-and-protect-your-money-2026-011-86475.html))."
+  ],
+  "players": "Large platforms protect their own stock. CARS24 has launched a probability-based tool that estimates whether a car may have been rolled back and suggests a service history report when the score is high ([Team-BHP](https://www.team-bhp.com/news/cars24-introduces-probability-based-odometer-fraud-detection-tool)). Certified programmes from CARS24, Spinny and others inspect the cars they sell. The gap is the buyer purchasing privately or from a small dealer, who has a pile of papers and photos but no one to read them together.",
+  "pitch": "\"TrueKM\" reads a used car's service bills, insurance papers, PUC certificates and dashboard photo, lines up every recorded kilometre reading by date, and flags where the story does not add up before the buyer pays.",
+  "features": [
+    ["Paper reader", "The buyer photographs service bills, insurance renewals, PUC certificates and the dashboard. The app pulls out each date and kilometre reading."],
+    ["Mileage timeline", "Plots every reading on one timeline and flags any reading that goes down, jumps oddly or does not match the car's age."],
+    ["Wear check", "Asks for photos of the pedals, steering wheel, seat and tyres and lists signs of wear that look high for the claimed kilometres, as questions rather than verdicts."],
+    ["Seller questions", "Drafts polite questions for the seller and a checklist for the mechanic who does the final inspection."],
+    ["Shareable report", "A one-page summary the buyer can show a family member, a lender or the seller."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the mobile web app, database, timeline logic, tests and deployment."],
+    ["Claude API in the product", "Reads photographed documents, extracts dates and readings, describes wear in photos and writes the questions in plain English or Hindi."],
+    ["Skills", "A \"used-car-check-india\" skill holds the document types, typical yearly kilometres and the red-flag rules so every report follows the same method."],
+    ["Artifacts", "Quick prototypes of the timeline chart and report before the real app is built."],
+    ["Scheduled tasks", "A weekly job reviews flagged reports and mechanic feedback to tune the rules."]
+  ],
+  "plan": [
+    ["Saturday morning: samples", "Collect document sets for 15 used cars from friends, with permission, and remove personal details. Write down the correct readings by hand as a test set."],
+    ["Saturday midday: extraction", "Use the Claude API to read each document into date, reading and source. Compare against the hand-typed test set."],
+    ["Saturday afternoon: timeline rules", "Build the timeline and simple rules for falling readings, gaps and unusual jumps."],
+    ["Saturday evening: wear photos", "Add the wear photo step and have Claude describe wear as questions, never as proof."],
+    ["Sunday morning: app", "Ask Claude Code to build the mobile web app with upload, timeline and report pages."],
+    ["Sunday midday: questions and report", "Generate seller questions, a mechanic checklist and a shareable one-page report."],
+    ["Sunday afternoon: test", "Run all 15 sample cars, fix extraction errors and check every flag by hand."],
+    ["Sunday evening: launch", "Deploy, add a clear disclaimer and share with three used car buyer groups."]
+  ],
+  "prompt": "Build a mobile-first Next.js + TypeScript + Postgres web app called \"TrueKM\" for people in India buying a used car.\n\nFlow: user enters car model, registration year and the odometer reading shown\n-> user uploads photos of service bills, insurance papers, PUC certificates and the dashboard\n-> Claude API extracts JSON {date, km_reading, document_type, confidence}\n-> app builds a timeline sorted by date and flags readings that decrease, large gaps, and yearly km far from the typical range\n-> optional wear photos (pedals, steering, seat, tyres) described by Claude as questions, not verdicts\n-> output: timeline chart, red-flag list, polite seller questions, mechanic checklist, one-page shareable report.\n\nRules: never state that fraud happened; say what does not match and what to check. Store photos encrypted, let users delete everything. Write tests for the timeline rules using sample data.",
+  "pricing": [
+    "Free: one timeline check with up to five documents.",
+    "Rs 199 per car: full report with wear check, seller questions and mechanic checklist.",
+    "Rs 2,999 a month: a version for small dealers and used car loan teams who check many cars.",
+    "These prices are not validated."
+  ],
+  "risk": "Private sellers will share enough service bills and papers for a timeline to mean something. If most cars come with only one or two documents, the check has little to work with.",
+  "test": "Before building, help 10 buyers by hand over WhatsApp, using Claude to read their documents. Count how many cars come with at least four dated readings and how many buyers say the report changed their questions or price. A reasonable bar is that at least six cars have enough papers.",
+  "caution": "This is a screening aid, not proof of fraud. A mismatch can have innocent causes such as a replaced instrument cluster. Buyers should always get a physical inspection by a trusted mechanic, and accusations against a seller should go through proper legal advice.",
+  "sources": [
+    ["CARS24: odometer tampering in 20% of inspected cars (April 2026)", "https://www.cars24.com/article/odometer-tampering-how-20-of-used-cars-are-misrepresented"],
+    ["IBEF: India's used car market hits 5.9 million units", "https://www.ibef.org/news/india-s-used-car-market-hits-5-9-million-units-as-suvs-premium-models-fuel-growth"],
+    ["Team-BHP: CARS24 probability-based odometer fraud tool", "https://www.team-bhp.com/news/cars24-introduces-probability-based-odometer-fraud-detection-tool"],
+    ["Team-BHP forum: how to detect odometer fraud", "https://www.team-bhp.com/forum/technical-stuff/132122-how-detect-odometer-fraud-4.html"],
+    ["DriveSpark: spotting odometer tampering (June 2026)", "https://www.drivespark.com/how-to/odometer-tampering-in-used-cars-how-to-spot-digital-fraud-and-protect-your-money-2026-011-86475.html"],
+    ["Shriram Finance: detecting odometer fraud", "https://www.shriramfinance.in/articles/used-car-loan/2026/how-to-detect-and-prevent-odometer-fraud"]
+  ]
+}
