@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: 97% of Indian Professionals Want AI Skills. Most Are Learning Them Wrong.
-  Notes: Viral angle. Use the 97% figure from the survey reported by Business Today (3 Nov 2026); verify. Contrarian but fair: common learning mistakes and a better way.
 - Topic: AI Agent Searches Are Soaring. Here's What Agents Actually Do.
   Notes: Viral angle. Searches for "autonomous ai agents" grew sharply (about +770% in US data from Lilach Bullock's AI search demand report); verify and say it is US data. Plain-English explanation with work examples.
 - Topic: Stop Letting AI Make Your Decisions. Use It Like This Instead.
@@ -26,6 +24,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-18: 97% Want to Learn AI Skills. Most Are Learning Them Wrong - https://www.thinkwithclaude.com/blog/learn-ai-skills-the-right-way/
 - 2026-12-17: "How Do You Use AI in Your Work? The Best Interview Answer" - https://www.thinkwithclaude.com/blog/how-you-use-ai-interview-answer/
 - 2026-12-16: "AI Agent Supervisor: The New AI Job Explained for India" - https://www.thinkwithclaude.com/blog/ai-agent-supervisor-new-job/
 - 2026-12-15: Ads in ChatGPT Are Here in India: What Changes for You - https://www.thinkwithclaude.com/blog/ads-in-chatgpt-india-what-changes/
