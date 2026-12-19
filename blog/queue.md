@@ -13,8 +13,6 @@ Add items in either form:
 
 ## Up next
 
-- Topic: AI Agent Searches Are Soaring. Here's What Agents Actually Do.
-  Notes: Viral angle. Searches for "autonomous ai agents" grew sharply (about +770% in US data from Lilach Bullock's AI search demand report); verify and say it is US data. Plain-English explanation with work examples.
 - Topic: Stop Letting AI Make Your Decisions. Use It Like This Instead.
   Notes: Viral angle. Strong opinion, backed by the survey finding 65% of Indian professionals worry AI could weaken human judgement. A simple decision framework.
 - Topic: 5 Work Tasks AI Can Do for You Tonight
@@ -24,6 +22,7 @@ Add items in either form:
 
 ## Published
 
+- 2026-12-19: What Is an AI Agent? Why Searches Are Soaring, Explained - https://www.thinkwithclaude.com/blog/what-ai-agents-actually-do/
 - 2026-12-18: 97% Want to Learn AI Skills. Most Are Learning Them Wrong - https://www.thinkwithclaude.com/blog/learn-ai-skills-the-right-way/
 - 2026-12-17: "How Do You Use AI in Your Work? The Best Interview Answer" - https://www.thinkwithclaude.com/blog/how-you-use-ai-interview-answer/
 - 2026-12-16: "AI Agent Supervisor: The New AI Job Explained for India" - https://www.thinkwithclaude.com/blog/ai-agent-supervisor-new-job/
