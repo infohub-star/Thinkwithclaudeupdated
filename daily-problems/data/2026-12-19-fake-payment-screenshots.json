@@ -1,0 +1,61 @@
+{
+  "slug": "2026-12-19-fake-payment-screenshots",
+  "date": "2026-12-19",
+  "short": "Fake payment screenshots",
+  "title": "Why do Indian shopkeepers keep handing over goods for UPI payments that never arrived?",
+  "industry": "Retail & Payments",
+  "score": 74,
+  "summary": "Customers flash a fake 'Payment Successful' screen and walk out with the goods. Here's \"PaidCheck\", a counter app that confirms money only from the shop's own account, which a small team could build with Claude in a weekend.",
+  "who": "Kirana stores, jewellers, mobile shops, petrol pumps and anyone selling high-value items over UPI. At a busy counter the owner glances at the customer's phone, sees a green tick, and hands over the goods. The gap only shows up later when the account is checked.",
+  "facts": [
+    "**Where this came from:** Recent Indian news reports of shopkeepers cheated with fake UPI screens, plus merchant-safety guides from payment companies and scam-awareness sites, all saying the same thing: a screenshot is not proof of payment ([Onmanorama](https://www.onmanorama.com/news/kerala/2026/09/01/google-pay-scam-jewelry-theft-muvattupuzha.html), [Moneylife](https://www.moneylife.in/article/fraud-alert-upi-is-fast-and-convenient-but-one-careless-tap-can-cost-you-dearly/81497.html), [ScamDekho](https://scamdekho.in/blog/fake-upi-payment-screenshot-scam-how-shopkeepers-are-getting-fooled)).",
+    "**It keeps happening.** In September 2026 a man left a Muvattupuzha silver showroom with ornaments worth Rs 16,000 after showing a screen mimicking a successful Google Pay transfer; the shop found out during a routine account check ([Onmanorama](https://www.onmanorama.com/news/kerala/2026/09/01/google-pay-scam-jewelry-theft-muvattupuzha.html)). In August 2026 Delhi police arrested a 22-year-old for allegedly using doctored UPI screenshots to cheat shopkeepers ([Moneylife](https://www.moneylife.in/article/fraud-alert-upi-is-fast-and-convenient-but-one-careless-tap-can-cost-you-dearly/81497.html)).",
+    "**Losses can be large.** One Mumbai used-car dealer lost Rs 6.5 lakh to an edited bank-transfer confirmation ([Cashfree](https://www.cashfree.com/blog/fake-payment-screenshot-scams/)).",
+    "**UPI fraud overall is big.** The government told the Lok Sabha that UPI-linked frauds came to Rs 805 crore in the first eight months of FY26. That figure covers all UPI fraud, not only fake screenshots ([Free Press Journal](https://www.freepressjournal.in/tech/india-reports-805-crore-upi-fraud-till-nov-fy26-amid-rising-digital-payments)).",
+    "**The fix is known but not followed.** Every guide says to confirm from your own app, bank SMS or soundbox before goods leave, and Cashfree warns that notifications can be delayed or missed ([Cashfree](https://www.cashfree.com/blog/fake-payment-screenshot-scams/))."
+  ],
+  "players": "Paytm, PhonePe and BHIM soundboxes announce payments aloud and are widely used, but they announce only; they don't match the amount to the bill, and a noisy counter or a delayed alert still lets goods go. Bank and UPI apps show credits, but owners rarely open them mid-rush. Payment gateways verify online orders, not walk-in counters or WhatsApp advance payments. We didn't find a simple tool that ties each bill to a confirmed credit before handover.",
+  "pitch": "\"PaidCheck\" turns the shop's own payment alerts into a green or red light per bill, so nothing leaves the counter until the money is really in the account.",
+  "features": [
+    ["Bill-to-credit match", "Cashier types the bill amount; the app watches the shop's own bank and UPI notifications and shows green only when a matching credit arrives."],
+    ["Screenshot checker", "For WhatsApp or remote advance payments, upload the screenshot; it reads the UTR and amount and checks whether that credit actually reached the account."],
+    ["Big-ticket hold", "Above a set amount, the app asks for a second confirmation from the bank SMS before marking paid."],
+    ["End-of-day reconciliation", "Lists every bill marked paid with no matching credit, so leaks are caught the same day, not weeks later."],
+    ["Staff alerts", "Sends the owner a WhatsApp message when a cashier overrides a red light."]
+  ],
+  "capabilities": [
+    ["Claude Code", "Builds the Android app, notification listener, small backend and tests."],
+    ["Claude API in the product", "Reads payment screenshots and bank SMS text, extracts amount, UTR, payer and time as structured JSON, and explains mismatches in plain Hindi or English."],
+    ["Skills", "A \"upi-credit-parsing\" skill holds SMS formats for major banks and UPI apps, plus red flags for edited screenshots."],
+    ["Artifacts", "Prototype the counter screen and the daily reconciliation report before writing the app."],
+    ["Scheduled tasks", "Run the end-of-day reconciliation and send the owner a summary each night."]
+  ],
+  "plan": [
+    ["Saturday morning: collect formats", "Gather 50 real credit SMS and notification texts from 5 banks and 3 UPI apps (with consent, masked). Write the parsing skill and a labelled test set."],
+    ["Saturday midday: prototype", "Ask Claude for an artifact of the counter screen: enter amount, wait, green or red."],
+    ["Saturday afternoon: parser", "Use the Claude API to turn SMS and notification text into JSON; test against the labelled set until amounts and UTRs match every time."],
+    ["Saturday evening: Android app", "Have Claude Code build a Kotlin app with a notification listener that only reads payment alerts and matches them to open bills."],
+    ["Sunday morning: screenshot checker", "Add upload of a screenshot; extract UTR and amount and look for a matching credit in the last 24 hours."],
+    ["Sunday midday: reconciliation", "Build the end-of-day report and the nightly scheduled summary."],
+    ["Sunday afternoon: field test", "Install at two shops for one evening rush and note every false red and missed green."],
+    ["Sunday evening: fix and record", "Fix the misses, write a one-page privacy note and record a 60-second demo in Hindi."]
+  ],
+  "prompt": "Build an Android app in Kotlin called \"PaidCheck\" for Indian shopkeepers.\n\nFlow: cashier enters a bill amount -> app listens (NotificationListenerService, with clear consent) only to notifications from the shop's bank and UPI apps -> each payment alert is sent to the Claude API, which returns JSON {amount, utr, payer_name, app, time, is_credit} -> if a credit within 3 minutes matches the bill amount, show a full-screen GREEN 'Paid'; otherwise stay RED 'Not received'.\n\nAlso: a screen to upload a payment screenshot; Claude extracts amount and UTR and the app checks for a matching credit in the last 24 hours. An end-of-day list of bills marked paid without a matched credit. Store data on-device only, encrypted. Never read OTPs or non-payment notifications. Write unit tests using the sample SMS in /samples.",
+  "pricing": [
+    "Not validated.",
+    "Free: up to 30 bills a day.",
+    "Rs 149 a month: unlimited bills, screenshot checker and nightly report.",
+    "Rs 499 a month: multi-counter shops with staff override alerts.",
+    "Channel: distributors and shop-billing software vendors as resellers."
+  ],
+  "risk": "Owners may feel the soundbox is good enough and won't type a bill amount for every sale during a rush.",
+  "test": "Before building, give 10 jewellers or mobile shops (high ticket sizes) a manual version: a WhatsApp number where they forward a screenshot and get back a yes or no within a minute. If at least 5 use it more than 3 times in two weeks, build the app; if not, focus only on the screenshot checker for remote and advance payments.",
+  "caution": "Reading notifications and SMS is sensitive. Get explicit consent, read only payment alerts, keep data on the device, and follow Google Play's SMS and notification-access policies and India's data protection law.",
+  "sources": [
+    ["Onmanorama: Flashing fake UPI screenshot, fraudster decamps with jewellery worth Rs 16,000", "https://www.onmanorama.com/news/kerala/2026/09/01/google-pay-scam-jewelry-theft-muvattupuzha.html"],
+    ["Moneylife: Fraud Alert: UPI Is Fast & Convenient", "https://www.moneylife.in/article/fraud-alert-upi-is-fast-and-convenient-but-one-careless-tap-can-cost-you-dearly/81497.html"],
+    ["Cashfree: Fake Payment Screenshot Scams", "https://www.cashfree.com/blog/fake-payment-screenshot-scams/"],
+    ["ScamDekho: Fake UPI Payment Screenshot Scam guide for shopkeepers", "https://scamdekho.in/blog/fake-upi-payment-screenshot-scam-how-shopkeepers-are-getting-fooled"],
+    ["Free Press Journal: Rs 805 crore UPI fraud till Nov FY26", "https://www.freepressjournal.in/tech/india-reports-805-crore-upi-fraud-till-nov-fy26-amid-rising-digital-payments"]
+  ]
+}
