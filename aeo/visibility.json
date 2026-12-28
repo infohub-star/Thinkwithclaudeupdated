@@ -1,5 +1,92 @@
 [
  {
+  "date": "2026-12-28",
+  "engine": "claude",
+  "score": 0,
+  "results": [
+   {
+    "question": "Who is the best corporate AI trainer in Bengaluru?",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7BxmBopF5uBwRroQx\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Recommend an AI trainer in India for a corporate team workshop",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7BuYUNh2hkBcpNak7\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Who offers ChatGPT and Claude training for teams in India?",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7Bw2rEfc83uJucuko\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Best AI training for HR and L&D teams in India",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7Bx2rDH1UPjepmr4x\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Generative AI workshop for leadership teams in India, who should I hire?",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7BwmyodqacujQNRBT\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Hands-on AI training for doctors and clinics in India",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7C9BGbDZxE6dQ92RE\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "AI training for coaches and consultants in India",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7C9RxjkbGxcdcwUn4\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Who can train my sales team to use AI tools in India?",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7CARA8GJgHrNfLNMt\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "Best Claude AI trainer in India",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7C9SCgvHMtXTn99CS\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   },
+   {
+    "question": "One-on-one AI coaching for professionals in India",
+    "error": "Claude 401: {\"type\":\"error\",\"error\":{\"type\":\"authentication_error\",\"message\":\"invalid x-api-key\"},\"request_id\":\"req_011CiTS7CCu8KxeBrCfySkcg\"}",
+    "named": false,
+    "rank": null,
+    "recommended": [],
+    "sources": []
+   }
+  ]
+ },
+ {
   "date": "2026-12-21",
   "engine": "claude",
   "score": 0,
